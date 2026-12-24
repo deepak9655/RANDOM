@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaalBook 🐄 — Milkman's Monthly Book | பால் புக்</title>
+<meta name="description" content="Free daily milk delivery book for Tamil Nadu paalkaarans. Morning/evening litres, monthly bill, WhatsApp bill. Premium unlocks with a 30-sec ad or support via donation.">
+<style>
+  :root{--green:#15803d;--green2:#166534;--cream:#fff9f0;--ink:#1c2420;--muted:#718078;--line:#e7dfcf;--amber:#f59e0b;--red:#dc2626;--radius:16px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+  header.top{background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;padding:20px 16px 24px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  .logo{font-size:29px;font-weight:900}
+  .logo span{color:#fde68a}
+  .tag{opacity:.93;line-height:1.5;font-size:14.5px;margin-top:4px;max-width:560px}
+  .topbtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+  .btn{border:none;cursor:pointer;border-radius:12px;padding:12px 17px;font-size:15px;font-weight:800;font-family:inherit}
+  .btn-amber{background:var(--amber);color:#1c1203}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-wa{background:#22c55e;color:#fff}
+  .btn-block{width:100%}
+  .stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+  .stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 13px;min-width:125px}
+  .stat b{font-size:19px;display:block}
+  .stat small{opacity:.87;font-size:12px}
+  /* tabs */
+  nav.tabs{position:sticky;top:0;z-index:20;background:#fffdf7;border-bottom:2px solid var(--line)}
+  .tabsin{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;padding:0 8px}
+  .tabsin button{border:none;background:none;padding:14px 4px;font-size:15px;font-weight:800;font-family:inherit;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+  .tabsin button.on{color:var(--green2);border-bottom-color:var(--green)}
+  main{padding:16px 0 8px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px;box-shadow:0 5px 18px rgba(120,90,20,.06)}
+  .card h2{margin:0 0 3px;font-size:18px}
+  .card h2 small{color:var(--muted);font-weight:600;font-size:13px}
+  .hint{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 13px}
+  label{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:5px}
+  input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fffef9;font-family:inherit}
+  input:focus,select:focus{outline:2px solid #86efac;border-color:var(--green)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+  @media(max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+  .field{margin-bottom:12px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}
+  .seg button{padding:13px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
+  .seg button.on{border-color:var(--green);background:#dcfce7;color:var(--green2)}
+  .progress{height:11px;background:#f1e9d7;border-radius:99px;overflow:hidden;margin:4px 0 14px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#4ade80);width:0%;transition:.3s}
+  /* today rows */
+  .drow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px;background:#fffef9}
+  .drow.done{background:#f0fdf4;border-color:#86efac}
+  .avatar{width:42px;height:42px;border-radius:50%;background:#dcfce7;color:var(--green2);display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}
+  .drow .who{flex:1;min-width:0}
+  .drow .who b{font-size:15.5px}
+  .drow .who small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stepper{display:flex;align-items:center;gap:5px}
+  .stepper button{width:33px;height:36px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:900;cursor:pointer}
+  .stepper .q{min-width:52px;text-align:center;font-weight:900;font-size:14.5px}
+  .stepper .q small{display:block;font-weight:600;color:var(--muted);font-size:10.5px}
+  .markbtn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:19px;cursor:pointer;color:#9ca3af}
+  .markbtn.done{background:var(--green);border-color:var(--green);color:#fff}
+  /* customer rows / month cards */
+  .crow,.mcard{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;background:#fffef9}
+  .crow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .crow b,.mcard b{font-size:16px}
+  .crow small,.mcard small{color:var(--muted);font-size:12.5px;line-height:1.6;display:block}
+  .rowbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .smallbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px}
+  .smallbtn.red{color:var(--red);border-color:#fecaca}
+  .smallbtn.wa{background:#22c55e;color:#fff;border-color:#22c55e}
+  .paidpill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:900;cursor:pointer;font-family:inherit;font-size:13px}
+  .paidpill.paid{background:#dcfce7;border-color:var(--green);color:var(--green2)}
+  .mgrid{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .amtbig{font-size:21px;font-weight:900;color:var(--green2);text-align:right}
+  .amtbig small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+  .locktag{font-size:11px;background:#fef3c7;color:#92400e;font-weight:900;border-radius:99px;padding:3px 8px;vertical-align:middle}
+  /* donate */
+  .donate-card{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px solid #fcd34d}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .chip{padding:11px 18px;border-radius:999px;border:2px solid #f59e0b;background:#fff;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
+  .chip.on{background:var(--amber);color:#1c1203}
+  .donorwall{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+  .donorwall span{background:#fff;border:1px solid #fcd34d;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px 16px 36px;line-height:1.7}
+  /* modals */
+  .overlay{position:fixed;inset:0;background:rgba(20,30,20,.72);display:none;align-items:center;justify-content:center;padding:15px;z-index:50}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:18px;max-width:450px;width:100%;padding:22px;max-height:94vh;overflow:auto}
+  .modal h3{margin:0 0 7px;font-size:20px}
+  .modal p{line-height:1.6;color:#374151;font-size:14.5px}
+  .adbox{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;border-radius:14px;padding:28px 18px;text-align:center;min-height:180px;display:grid;place-items:center}
+  .adbox .adtag{font-size:10.5px;letter-spacing:.15em;opacity:.75;font-weight:800}
+  .adbox .admain{font-size:24px;font-weight:900;margin:9px 0 5px;line-height:1.3}
+  .adbox .adsub{opacity:.88;font-size:13.5px;line-height:1.5}
+  .adprog{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:14px 0 8px}
+  .adprog i{display:block;height:100%;background:var(--amber);width:0%}
+  .countdown{font-size:26px;font-weight:900;text-align:center;color:var(--green2)}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(90px);background:#14231a;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;transition:.3s;z-index:60;max-width:93vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  /* print (month report) */
+  #printArea{display:none}
+  @media print{
+    body>*{display:none!important}
+    #printArea{display:block!important;font-family:Arial,sans-serif;color:#000}
+    #printArea table{width:100%;border-collapse:collapse;font-size:13px}
+    #printArea th,#printArea td{border:1px solid #999;padding:7px;text-align:left}
+    #printArea th:last-child,#printArea td:last-child,#printArea td.num{text-align:right}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">Paal<span>Book</span> 🐄🥛</div>
+    <div class="tag"><b>பால்காரன் புக்</b> — daily milk delivery notebook replacement for Tamil Nadu doorstep sellers. Morning/evening litres, month-end bill, WhatsApp bill. No GST. No invoice. Just your daily round.</div>
+    <div class="topbtns">
+      <button class="btn btn-amber" onclick="openDonate()">❤️ Support — Donate</button>
+      <button class="btn btn-ghost" onclick="switchTab('customers')">👥 My customers</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statCust">0</b><small>Customers</small></div>
+      <div class="stat"><b id="statToday">0 L</b><small>Today's litres (marked)</small></div>
+      <div class="stat"><b id="statMonthDue">₹0</b><small>To collect this month</small></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs"><div class="tabsin">
+  <button id="tabbtn-today" class="on" onclick="switchTab('today')">🥛 Today</button>
+  <button id="tabbtn-customers" onclick="switchTab('customers')">👥 Customers</button>
+  <button id="tabbtn-month" onclick="switchTab('month')">🧾 Month Bill</button>
+</div></nav>
+
+<main class="wrap">
+
+  <!-- TODAY -->
+  <section id="tab-today">
+    <div class="card">
+      <h2>⚙️ Your rates <small>• உங்கள் விலை</small></h2>
+      <p class="hint">Cow / buffalo milk rate per litre. Change anytime — month bill uses each customer's own rate.</p>
+      <div class="row3">
+        <div class="field"><label>Your name</label><input id="setName" placeholder="e.g. Subburaj"></div>
+        <div class="field"><label>🐄 Cow ₹/litre</label><input id="setCow" type="number" min="0" step="any"></div>
+        <div class="field"><label>🐃 Buffalo ₹/litre</label><input id="setBuff" type="number" min="0" step="any"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🌅 Today's delivery <small>• இன்றைய டெலிவரி</small></h2>
+      <p class="hint">Tap <b>✓</b> when delivered. − / + changes litres for that house today only.</p>
+      <div class="seg">
+        <button id="segAM" class="on" onclick="setSession('AM')">🌅 Morning (AM)</button>
+        <button id="segPM" onclick="setSession('PM')">🌇 Evening (PM)</button>
+      </div>
+      <div class="field"><label>Date</label><input id="todayDate" type="date" onchange="drafts={};renderToday()"></div>
+      <div style="font-weight:800;font-size:14px" id="todayProgressText">0 / 0 delivered</div>
+      <div class="progress"><i id="todayProgressBar"></i></div>
+      <div id="todayList"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section id="tab-customers" style="display:none">
+    <div class="card">
+      <h2 id="custFormTitle">➕ Add customer <small>• வாடிக்கையாளர் சேர்</small></h2>
+      <p class="hint">Free plan: first <b>8 customers</b>. Adding more unlocks with one 30-sec ad (once, permanent) — or support us with a donation ❤️.</p>
+      <div class="field"><label>Customer name *</label><input id="cName" placeholder="e.g. Lakshmi Akka"></div>
+      <div class="row2">
+        <div class="field"><label>Street / Area</label><input id="cArea" placeholder="e.g. Kovil Street"></div>
+        <div class="field"><label>WhatsApp number</label><input id="cPhone" placeholder="98765 43210"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>🌅 Morning litres</label><input id="cAm" type="number" min="0" step="0.25" placeholder="1"></div>
+        <div class="field"><label>🌇 Evening litres</label><input id="cPm" type="number" min="0" step="0.25" placeholder="0"></div>
+        <div class="field"><label>Milk type</label>
+          <select id="cType" onchange="document.getElementById('cRate').placeholder='Rate ₹/L (blank = '+document.getElementById('cType').value+')'"><option value="cow">🐄 Cow</option><option value="buffalo">🐃 Buffalo</option></select>
+        </div>
+      </div>
+      <div class="field"><label>Rate ₹/litre (optional — else your standard rate)</label><input id="cRate" type="number" min="0" step="any" placeholder="Rate ₹/L (blank = cow)"></div>
+      <button class="btn btn-green btn-block" id="custSubmitBtn" onclick="submitCustomer(false)">➕ Add customer</button>
+      <button class="btn btn-ghost btn-block" id="custCancelBtn" style="margin-top:8px;display:none" onclick="cancelEdit()">Cancel edit</button>
+    </div>
+
+    <div class="card">
+      <h2>👥 Customers <small id="custCountText"></small></h2>
+      <p class="hint">Paused customers don't appear in today's round.</p>
+      <div id="custList"></div>
+    </div>
+  </section>
+
+  <!-- MONTH -->
+  <section id="tab-month" style="display:none">
+    <div class="card">
+      <h2>🧾 Month bill <small>• மாத கணக்கு</small></h2>
+      <p class="hint">Litres × rate = amount per house. Tap <b>Paid ✓</b> when they pay. Sending the bill on WhatsApp &amp; exporting the report unlock with a 30-sec ad.</p>
+      <div class="field"><label>Month</label><input id="mMonth" type="month" onchange="renderMonth()"></div>
+      <div class="row3" style="text-align:center">
+        <div><b id="mTotalLitres" style="font-size:20px">0 L</b><br><small style="color:var(--muted)">Total litres</small></div>
+        <div><b id="mTotalAmt" style="font-size:20px">₹0</b><br><small style="color:var(--muted)">Total to collect</small></div>
+        <div><b id="mPendingAmt" style="font-size:20px;color:#dc2626">₹0</b><br><small style="color:var(--muted)">Pending (unpaid)</small></div>
+      </div>
+      <div class="row2" style="margin-top:16px">
+        <button class="btn btn-ghost" id="exportBtn" onclick="exportReport()">📄 Export report 🔒</button>
+        <button class="btn btn-wa" onclick="toast('Pick a customer below and tap 💬 Send bill — opens WhatsApp with their month bill ready.')">💬 WhatsApp bills</button>
+      </div>
+    </div>
+    <div id="monthList"></div>
+  </section>
+
+  <!-- DONATE -->
+  <section class="card donate-card">
+    <h2>❤️ PaalBook is free for working people</h2>
+    <p class="hint" style="color:#6b4e12">No subscription. Core features stay free forever. Premium features unlock with one voluntary 30-sec ad — <b>or</b> if PaalBook saved your time, buy the developer a tea. Any amount, only if you wish. 🙏</p>
+    <button class="btn btn-amber btn-block" onclick="openDonate()">☕ Donate ₹10 / ₹20 / ₹50</button>
+    <div id="donorWallWrap"></div>
+  </section>
+
+</main>
+
+<footer>
+  PaalBook — made for doorstep milk sellers of Tamil Nadu 🐄<br>
+  Your data stays only on this phone (demo storage). Production version: login + cloud backup.<br>
+  <button class="smallbtn" onclick="resetDemo()" style="margin-top:8px">↺ Reset demo data</button>
+</footer>
+
+<!-- ============ 30-SEC UNSKIPPABLE AD MODAL ============ -->
+<div class="overlay" id="adModal">
+  <div class="modal" role="dialog" aria-label="Advertisement">
+    <h3>📺 <span id="adUnlockLabel">Unlock this feature</span></h3>
+    <p style="margin-top:0">Watch this short ad to unlock — <b>thank you for supporting a free app</b>. In production this is Google AdMob Rewarded video; the user chooses to watch.</p>
+    <div class="adbox">
+      <div>
+        <div class="adtag">DEMO AD • ADVERTISEMENT</div>
+        <div class="admain" id="adMain">☕ Fresh filter coffee near you</div>
+        <div class="adsub" id="adSub">Demo advertiser slot — your AdMob ad appears here.<br>Reward unlocks in a few seconds…</div>
+      </div>
+    </div>
+    <div class="adprog"><i id="adProgress"></i></div>
+    <div class="countdown" id="adCountdown">0:30</div>
+    <p id="adStatus" style="text-align:center;margin:6px 0 12px">⏳ Unskippable — reward in <b>30s</b>…</p>
+    <button class="btn btn-amber btn-block" id="adClaimBtn" disabled style="opacity:.45" onclick="claimReward()">🎁 Wait for reward…</button>
+    <p style="font-size:11.5px;color:#9ca3af;text-align:center">Demo player: <span id="adModeNote">30-second unskippable</span> · add <b>?demo=1</b> to URL for a 5-sec test</p>
+  </div>
+</div>
+
+<!-- ============ DONATION MODAL ============ -->
+<div class="overlay" id="donateModal">
+  <div class="modal" role="dialog" aria-label="Donate">
+    <h3>❤️ Support PaalBook</h3>
+    <p style="margin-top:0">Optional donation — unlocks nothing, needed for nothing. It just keeps PaalBook free for milkmen who can't pay subscriptions. Thank you! 🙏</p>
+    <label>Choose amount</label>
+    <div class="chips" id="donateChips">
+      <button class="chip" onclick="setDonateAmt(10,this)">₹10 ☕</button>
+      <button class="chip on" onclick="setDonateAmt(20,this)">₹20</button>
+      <button class="chip" onclick="setDonateAmt(50,this)">₹50</button>
+      <button class="chip" onclick="setDonateAmt(100,this)">₹100</button>
+    </div>
+    <label>Pay to UPI ID (demo — replace with yours)</label>
+    <div style="display:flex;gap:8px">
+      <input id="donateUpi" value="paalbook@okaxis" readonly style="flex:1">
+      <button class="smallbtn" onclick="copyDonateUPI()">Copy</button>
+    </div>
+    <a id="donatePayLink" href="#" style="display:block;margin-top:13px;text-decoration:none">
+      <button class="btn btn-green btn-block">📱 Pay <span id="donatePayAmt">₹20</span> via UPI app</button>
+    </a>
+    <div class="field" style="margin-top:15px"><label>Your name (optional, for supporter wall)</label><input id="donorName" placeholder="e.g. Subburaj"></div>
+    <button class="btn btn-amber btn-block" onclick="donated()">✅ I've donated — thank you!</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:9px" onclick="closeModal('donateModal')">Maybe later</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const AD_SECONDS=params.get("demo")?5:30;               // production AdMob slot replaces this demo player
+const FREE_CUSTOMER_LIMIT=8;
+const K={cust:"paalbook_cust_v1",del:"paalbook_del_v1",set:"paalbook_set_v1",unl:"paalbook_unlock_v1",paid:"paalbook_paid_v1",don:"paalbook_donors_v1"};
+
+function loadJSON(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch(e){return f}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function localYMD(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function fmtL(n){return (Math.round(n*100)/100).toString().replace(/\.?0+$/,"")+" L"}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function uid(){return "c"+Date.now().toString(36)+Math.floor(Math.random()*999)}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3600)}
+
+/* ---------- state ---------- */
+let customers=[], deliveries={}, paid={}, unlocks={}, donors=[];
+let settings={name:"",cowRate:65,buffaloRate:80};
+let session="AM", drafts={}, editingId=null, pending=null, donateAmt=20;
+let adTimer=null;
+
+function defaultRate(c){return c.rate?+c.rate:(c.type==="buffalo"?+settings.buffaloRate:+settings.cowRate)}
+function delKey(date,cid,sess){return date+"|"+cid+"|"+sess}
+function seed(){
+  const now=new Date(), month=localYMD(now).slice(0,7);
+  customers=[
+    {id:"seed1",name:"Murugan Anna",area:"Kovil Street",phone:"9000000001",am:1,pm:0,type:"cow",rate:"",active:true},
+    {id:"seed2",name:"Lakshmi Akka",area:"Bazaar Road",phone:"9000000002",am:1.5,pm:0.5,type:"cow",rate:"",active:true},
+    {id:"seed3",name:"Ramesh",area:"Gandhi Nagar",phone:"9000000003",am:2,pm:0,type:"buffalo",rate:"",active:true},
+    {id:"seed4",name:"Selvi",area:"Mosque Street",phone:"9000000004",am:0.5,pm:0,type:"cow",rate:"60",active:true},
+    {id:"seed5",name:"Kumar",area:"Temple Street",phone:"9000000005",am:1,pm:1,type:"buffalo",rate:"",active:true},
+    {id:"seed6",name:"Priya",area:"School Road",phone:"9000000006",am:1,pm:0,type:"cow",rate:"",active:true},
+    {id:"seed7",name:"Velu (travel)",area:"Station Road",phone:"9000000007",am:1,pm:0,type:"cow",rate:"",active:false},
+  ];
+  deliveries={};
+  const today=now.getDate();
+  customers.filter(c=>c.active).forEach(c=>{
+    for(let d=1;d<today;d++){
+      const date=month+"-"+String(d).padStart(2,"0");
+      if(c.am>0) deliveries[delKey(date,c.id,"AM")]=c.am;
+      if(c.pm>0 && d%2===0) deliveries[delKey(date,c.id,"PM")]=c.pm;
+    }
+  });
+  // today morning: first two already delivered
+  ["seed1","seed2"].forEach(id=>{const c=customers.find(x=>x.id===id); deliveries[delKey(localYMD(now),id,"AM")]=c.am});
+  settings={name:"Subburaj",cowRate:65,buffaloRate:80};
+  save(K.cust,customers); save(K.del,deliveries); save(K.set,settings);
+}
+function loadAll(){
+  customers=loadJSON(K.cust,null);
+  if(!customers){seed();}
+  deliveries=loadJSON(K.del,{});
+  settings={...settings,...(loadJSON(K.set,{})||{})};
+  paid=loadJSON(K.paid,{});
+  unlocks=loadJSON(K.unl,{});
+  donors=loadJSON(K.don,[]);
+}
+function persist(){save(K.cust,customers);save(K.del,deliveries);save(K.set,settings);save(K.paid,paid);save(K.unl,unlocks);save(K.don,donors)}
+
+/* ---------- tabs ---------- */
+function switchTab(name){
+  ["today","customers","month"].forEach(t=>{
+    $("tab-"+t).style.display=t===name?"block":"none";
+    $("tabbtn-"+t).classList.toggle("on",t===name);
+  });
+  if(name==="month") renderMonth();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- TODAY ---------- */
+function setSession(s){session=s;drafts={};$("segAM").classList.toggle("on",s==="AM");$("segPM").classList.toggle("on",s==="PM");renderToday()}
+function draftQty(c){
+  const k=c.id+"-"+session;
+  if(drafts[k]!=null) return drafts[k];
+  const rec=deliveries[delKey($("todayDate").value,c.id,session)];
+  if(rec!=null) return rec;
+  return session==="AM"?(+c.am||0):(+c.pm||0);
+}
+function stepQty(cid,delta){
+  const c=customers.find(x=>x.id===cid); if(!c) return;
+  let q=Math.max(0,Math.round((draftQty(c)+delta)*100)/100);
+  drafts[cid+"-"+session]=q;
+  const k=delKey($("todayDate").value,cid,session);
+  if(deliveries[k]!=null){deliveries[k]=q;persist()}
+  renderToday();
+}
+function toggleDone(cid){
+  const k=delKey($("todayDate").value,cid,session);
+  if(deliveries[k]!=null){delete deliveries[k]}
+  else{deliveries[k]=draftQty(customers.find(x=>x.id===cid))}
+  persist(); renderToday(); renderStats();
+}
+function renderToday(){
+  const date=$("todayDate").value, list=customers.filter(c=>c.active);
+  let doneCount=0, litres=0;
+  $("todayList").innerHTML=list.length?list.map(c=>{
+    const k=delKey(date,c.id,session), done=deliveries[k]!=null, q=draftQty(c);
+    if(done){doneCount++; litres+=+deliveries[k]}
+    const def=session==="AM"?(+c.am||0):(+c.pm||0);
+    return `<div class="drow ${done?"done":""}">
+      <div class="avatar">${esc((c.name||"?")[0].toUpperCase())}</div>
+      <div class="who"><b>${esc(c.name)}</b><small>${esc(c.area||"")} · ${c.type==="buffalo"?"🐃 Buffalo":"🐄 Cow"} · default ${def} L</small></div>
+      <div class="stepper">
+        <button onclick="stepQty('${c.id}',-0.5)" aria-label="Less">−</button>
+        <div class="q">${q} L<small>${inr(q*defaultRate(c))}</small></div>
+        <button onclick="stepQty('${c.id}',0.5)" aria-label="More">+</button>
+      </div>
+      <button class="markbtn ${done?"done":""}" onclick="toggleDone('${c.id}')" title="${done?"Delivered — tap to undo":"Mark delivered"}">${done?"✓":"✓"}</button>
+    </div>`;
+  }).join(""):`<p style="color:var(--muted)">No active customers yet. Go to the <b>Customers</b> tab and add your first house! 🐄</p>`;
+  // recompute marked litres exactly (renderStats uses same date)
+  $("todayProgressText").textContent=`${doneCount} / ${list.length} delivered (${session==="AM"?"🌅 Morning":"🌇 Evening"})`;
+  $("todayProgressBar").style.width=list.length?(doneCount/list.length*100)+"%":"0%";
+  renderStats();
+}
+function renderStats(){
+  const now=new Date(), today=localYMD(now), month=today.slice(0,7);
+  const todaysLitres=Object.entries(deliveries).filter(([k])=>k.startsWith(today)).reduce((s,[,v])=>s+(+v||0),0);
+  let due=0;
+  customers.filter(c=>c.active).forEach(c=>{ if(!paid[month+"|"+c.id]) due+=monthAmount(c,month).amount });
+  $("statCust").textContent=customers.filter(c=>c.active).length;
+  $("statToday").textContent=fmtL(todaysLitres);
+  $("statMonthDue").textContent=inr(due);
+}
+
+/* ---------- CUSTOMERS ---------- */
+function submitCustomer(force){
+  const name=$("cName").value.trim();
+  if(!name){toast("Customer name is required.");return}
+  const isNew=!editingId;
+  if(isNew && customers.length>=FREE_CUSTOMER_LIMIT && !unlocks.extraCustomers && !force){
+    requestUnlock("extraCustomers","Add customer beyond free limit (8)");
+    return;
+  }
+  const data={
+    name, area:$("cArea").value.trim(), phone:$("cPhone").value.trim().replace(/\D/g,""),
+    am:+$("cAm").value||0, pm:+$("cPm").value||0, type:$("cType").value, rate:$("cRate").value.trim()
+  };
+  if(editingId){
+    const c=customers.find(x=>x.id===editingId); Object.assign(c,data); toast("✅ "+name+" updated");
+  }else{
+    customers.push({id:uid(),...data,active:true}); toast("✅ "+name+" added to your round");
+  }
+  persist(); cancelEdit(true); renderCustomers(); renderToday(); renderStats();
+}
+function startEdit(cid){
+  const c=customers.find(x=>x.id===cid); if(!c) return;
+  editingId=cid;
+  $("cName").value=c.name||"";$("cArea").value=c.area||"";$("cPhone").value=c.phone||"";
+  $("cAm").value=c.am||"";$("cPm").value=c.pm||"";$("cType").value=c.type||"cow";$("cRate").value=c.rate||"";
+  $("custFormTitle").innerHTML='✏️ Edit customer <small>• திருத்து</small>';
+  $("custSubmitBtn").textContent="💾 Save changes";
+  $("custCancelBtn").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"}); $("cName").focus();
+}
+function cancelEdit(silent){
+  editingId=null;
+  ["cName","cArea","cPhone","cAm","cPm","cRate"].forEach(id=>$(id).value="");
+  $("custFormTitle").innerHTML='➕ Add customer <small>• வாடிக்கையாளர் சேர்</small>';
+  const b=$("custSubmitBtn"); b.innerHTML=unlocks.extraCustomers?"➕ Add customer":'➕ Add customer <span class="locktag">🔒 after 8 free</span>';
+  $("custCancelBtn").style.display="none";
+  if(!silent) toast("Edit cancelled");
+}
+function toggleActive(cid){const c=customers.find(x=>x.id===cid); c.active=!c.active; persist(); renderCustomers(); renderToday(); renderStats(); toast(c.name+(c.active?" resumed":" paused"))}
+function deleteCustomer(cid){
+  const c=customers.find(x=>x.id===cid);
+  if(!confirm("Delete "+c.name+"?\nTheir delivery history will also be removed.")) return;
+  customers=customers.filter(x=>x.id!==cid);
+  Object.keys(deliveries).forEach(k=>{if(k.includes("|"+cid+"|")) delete deliveries[k]});
+  persist(); renderCustomers(); renderToday(); renderStats(); toast("Deleted "+c.name);
+}
+function renderCustomers(){
+  const locked=!unlocks.extraCustomers;
+  $("custCountText").textContent="• "+customers.length+" saved"+(locked?` (${Math.max(0,FREE_CUSTOMER_LIMIT-customers.length)} free slots left)`:" (unlimited unlocked ⭐)");
+  $("custSubmitBtn").innerHTML=editingId?"💾 Save changes":(locked?'➕ Add customer <span class="locktag">🔒 after 8 free</span>':"➕ Add customer");
+  $("custList").innerHTML=customers.length?customers.map(c=>`
+    <div class="crow" style="${c.active?"":"opacity:.55"}">
+      <div>
+        <b>${esc(c.name)}</b> ${c.active?"":'<span class="locktag">PAUSED</span>'}
+        <small>${esc(c.area||"—")} ${c.phone?"· 📱 "+esc(c.phone):""}<br>
+        ${c.type==="buffalo"?"🐃 Buffalo":"🐄 Cow"} · 🌅 ${c.am||0} L · 🌇 ${c.pm||0} L · ₹${defaultRate(c)}/L</small>
+        <div class="rowbtns">
+          <button class="smallbtn" onclick="startEdit('${c.id}')">✏️ Edit</button>
+          <button class="smallbtn" onclick="toggleActive('${c.id}')">${c.active?"⏸ Pause":"▶ Resume"}</button>
+          <button class="smallbtn red" onclick="deleteCustomer('${c.id}')">Delete</button>
+        </div>
+      </div>
+      <div class="avatar">${esc((c.name||"?")[0].toUpperCase())}</div>
+    </div>`).join(""):`<p style="color:var(--muted)">No customers yet — add your first house above. 🐄</p>`;
+}
+
+/* ---------- MONTH BILL ---------- */
+function monthAmount(c,month){
+  let am=0,pm=0; const days=new Set();
+  Object.entries(deliveries).forEach(([k,v])=>{
+    if(!k.startsWith(month+"|"+c.id+"|")) return;
+    if(k.endsWith("|AM")) am+=+v; else pm+=+v;
+    days.add(k.slice(0,10));
+  });
+  const total=am+pm, rate=defaultRate(c);
+  return {am,pm,total,days:days.size,rate,amount:total*rate};
+}
+function currentMonthVal(){return $("mMonth").value||localYMD(new Date()).slice(0,7)}
+function sendWhatsAppBill(cid){
+  if(!unlocks.whatsapp){requestUnlock("whatsapp","WhatsApp month bill"); pending.payload=cid; return}
+  doSendWhatsApp(cid);
+}
+function doSendWhatsApp(cid){
+  const c=customers.find(x=>x.id===cid); if(!c) return;
+  const month=currentMonthVal(), a=monthAmount(c,month);
+  const isPaid=paid[month+"|"+cid];
+  const msg=`🙏 Vanakkam ${c.name}! ${month} milk bill\n`+
+    `From: ${settings.name||"Your paalkaran"}\n`+
+    `🌅 Morning: ${fmtL(a.am)} | 🌇 Evening: ${fmtL(a.pm)}\n`+
+    `Total: ${fmtL(a.total)} × ₹${a.rate}/L\n`+
+    `*Amount: ${inr(a.amount)}* ${isPaid?"(Paid ✓)":""}\n`+
+    `Nandri! 🐄🥛`;
+  const to=(c.phone||"").replace(/\D/g,"").slice(-10);
+  const url=to&&to.length===10?`https://wa.me/91${to}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  if(!to) toast("No phone number for "+c.name+" — opening WhatsApp to pick a contact.");
+  window.open(url,"_blank");
+}
+function togglePaid(cid){
+  const k=currentMonthVal()+"|"+cid;
+  paid[k]=!paid[k]; if(!paid[k]) delete paid[k];
+  persist(); renderMonth(); renderStats();
+}
+function renderMonth(){
+  const month=currentMonthVal();
+  let tL=0,tAmt=0,pAmt=0;
+  const waLocked=!unlocks.whatsapp;
+  $("monthList").innerHTML=customers.length?customers.map(c=>{
+    const a=monthAmount(c,month), isPaid=!!paid[month+"|"+c.id];
+    tL+=a.total; tAmt+=a.amount; if(!isPaid) pAmt+=a.amount;
+    return `<div class="mcard">
+      <div class="mgrid">
+        <div><b>${esc(c.name)}</b><small>${esc(c.area||"")} · ${a.days} days · 🌅 ${fmtL(a.am)} + 🌇 ${fmtL(a.pm)} = <b>${fmtL(a.total)}</b> × ₹${a.rate}</small></div>
+        <div class="amtbig">${inr(a.amount)}<small>${isPaid?"PAID ✓":"to collect"}</small></div>
+      </div>
+      <div class="rowbtns">
+        <button class="paidpill ${isPaid?"paid":""}" onclick="togglePaid('${c.id}')">${isPaid?"✓ Paid":"○ Mark paid"}</button>
+        <button class="smallbtn wa" onclick="sendWhatsAppBill('${c.id}')">💬 ${waLocked?"WhatsApp bill 🔒":"Send bill"}</button>
+      </div>
+    </div>`;
+  }).join(""):`<div class="card"><p style="color:var(--muted);margin:0">Add customers first — then their month bill appears here automatically.</p></div>`;
+  $("mTotalLitres").textContent=fmtL(tL);
+  $("mTotalAmt").textContent=inr(tAmt);
+  $("mPendingAmt").textContent=inr(pAmt);
+  $("exportBtn").innerHTML=unlocks.export?"📄 Export report":"📄 Export report 🔒";
+}
+function exportReport(){
+  if(!unlocks.export){requestUnlock("export","Export month report"); return}
+  doExport();
+}
+function doExport(){
+  const month=currentMonthVal();
+  let rows="",tAmt=0;
+  customers.forEach((c,i)=>{
+    const a=monthAmount(c,month); tAmt+=a.amount;
+    rows+=`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${esc(c.area||"")}</td><td class="num">${fmtL(a.am)}</td><td class="num">${fmtL(a.pm)}</td><td class="num"><b>${fmtL(a.total)}</b></td><td>${a.rate}</td><td class="num"><b>${inr(a.amount)}</b></td><td>${paid[month+"|"+c.id]?"Paid":"Pending"}</td></tr>`;
+  });
+  $("printArea").innerHTML=`<h2>${esc(settings.name||"PaalBook")} — Milk Month Report</h2><p>Month: ${month} · Generated: ${localYMD(new Date())}</p>
+    <table><thead><tr><th>#</th><th>Customer</th><th>Area</th><th>AM (L)</th><th>PM (L)</th><th>Total (L)</th><th>Rate ₹</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>${rows}</tbody></table><h3 style="text-align:right">Total to collect: ${inr(tAmt)}</h3><p>Nandri! 🐄🥛</p>`;
+  window.print();
+}
+
+/* ---------- 30-SEC UNSKIPPABLE AD (demo player) ---------- */
+const AD_SLIDES=[
+  {m:"☕ Fresh filter coffee near you",s:"Demo advertiser slot — real AdMob ad appears here in production."},
+  {m:"🛵 Two-wheeler service @ ₹499",s:"Demo advertiser slot — local businesses can advertise to your users."},
+  {m:"📱 New phone offers inside!",s:"Demo advertiser slot — your reward unlocks when the timer ends."},
+  {m:"🍚 Hot lunch delivery — order now",s:"Demo advertiser slot — thank you for supporting a free app!"},
+];
+const FEATURE_LABELS={extraCustomers:"Unlimited customers",whatsapp:"WhatsApp month bills",export:"Export month report"};
+function requestUnlock(feature){
+  pending={feature};
+  $("adUnlockLabel").textContent="Unlock: "+(FEATURE_LABELS[feature]||"feature");
+  $("adModal").classList.add("show");
+  startAd();
+}
+function startAd(){
+  clearInterval(adTimer);
+  let left=AD_SECONDS, slide=0;
+  const total=AD_SECONDS;
+  $("adClaimBtn").disabled=true; $("adClaimBtn").style.opacity=.45;
+  $("adClaimBtn").textContent="🎁 Wait for reward…";
+  $("adModeNote").textContent=total+"-second unskippable";
+  const showSlide=()=>{$("adMain").textContent=AD_SLIDES[slide%AD_SLIDES.length].m;$("adSub").textContent=AD_SLIDES[slide%AD_SLIDES.length].s};
+  showSlide();
+  const tick=()=>{
+    $("adCountdown").textContent="0:"+String(left).padStart(2,"0");
+    $("adProgress").style.width=((total-left)/total*100)+"%";
+    $("adStatus").innerHTML=left>0?`⏳ Unskippable — reward in <b>${left}s</b>…`:"🎉 Reward earned!";
+    if(left%6===0 && left>0 && left<total){slide++; showSlide()}
+    if(left<=0){
+      clearInterval(adTimer);
+      $("adProgress").style.width="100%";
+      const b=$("adClaimBtn"); b.disabled=false; b.style.opacity=1;
+      b.textContent="🎁 Reward earned — Unlock "+(pending?(FEATURE_LABELS[pending.feature]||"feature"):"")+" ✓";
+      return;
+    }
+    left--;
+  };
+  tick(); adTimer=setInterval(tick,1000);
+}
+function claimReward(){
+  if(!pending) return;
+  unlocks[pending.feature]=true; persist();
+  const f=pending.feature, payload=pending.payload;
+  $("adModal").classList.remove("show"); clearInterval(adTimer);
+  toast("⭐ Unlocked: "+(FEATURE_LABELS[f]||f)+" — thank you for watching!");
+  pending=null;
+  renderCustomers(); renderMonth(); renderStats();
+  if(f==="extraCustomers") submitCustomer(true);
+  else if(f==="whatsapp" && payload) doSendWhatsApp(payload);
+  else if(f==="export") doExport();
+}
+
+/* ---------- DONATE ---------- */
+function setDonateAmt(amt,btn){
+  donateAmt=amt;
+  document.querySelectorAll("#donateChips .chip").forEach(ch=>ch.classList.remove("on"));
+  if(btn) btn.classList.add("on");
+  $("donatePayAmt").textContent="₹"+amt;
+  updateDonateLink();
+}
+function updateDonateLink(){
+  const upi=$("donateUpi").value.trim()||"paalbook@okaxis";
+  $("donatePayLink").href=`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent("PaalBook Support")}&am=${donateAmt}&cu=INR&tn=${encodeURIComponent("Support PaalBook - free milk book app")}`;
+}
+function openDonate(){updateDonateLink(); $("donateModal").classList.add("show")}
+function closeModal(id){$(id).classList.remove("show")}
+function copyDonateUPI(){
+  const v=$("donateUpi").value;
+  if(navigator.clipboard) navigator.clipboard.writeText(v);
+  toast("UPI ID copied: "+v);
+}
+function donated(){
+  const name=$("donorName").value.trim()||"A kind supporter";
+  donors.unshift({name,amt:donateAmt,date:localYMD(new Date())});
+  persist(); renderDonors(); closeModal("donateModal");
+  toast("❤️ Nandri thambi! "+name+" donated ₹"+donateAmt+" — PaalBook stays free because of supporters like you.");
+}
+function renderDonors(){
+  $("donorWallWrap").innerHTML=donors.length
+    ?`<p class="hint" style="margin:12px 0 0;color:#6b4e12"><b>🙏 Supporter wall</b></p><div class="donorwall">${donors.slice(0,12).map(d=>`<span>${esc(d.name)} · ₹${d.amt}</span>`).join("")}</div>`
+    :"";
+}
+
+/* ---------- settings ---------- */
+function saveSettings(){
+  settings.name=$("setName").value.trim();
+  settings.cowRate=+($("setCow").value)||settings.cowRate;
+  settings.buffaloRate=+($("setBuff").value)||settings.buffaloRate;
+  persist(); renderToday(); renderCustomers(); renderMonth(); renderStats();
+}
+function resetDemo(){[K.cust,K.del,K.set,K.unl,K.paid,K.don].forEach(k=>localStorage.removeItem(k)); location.reload()}
+
+/* ---------- init ---------- */
+loadAll();
+$("setName").value=settings.name||""; $("setCow").value=settings.cowRate; $("setBuff").value=settings.buffaloRate;
+$("todayDate").value=localYMD(new Date());
+$("todayDate").max=localYMD(new Date());
+$("mMonth").value=localYMD(new Date()).slice(0,7);
+["setName","setCow","setBuff"].forEach(id=>$(id).addEventListener("input",saveSettings));
+renderToday(); renderCustomers(); renderMonth(); renderDonors(); cancelEdit(true);
+</script>
+</body>
+</html>

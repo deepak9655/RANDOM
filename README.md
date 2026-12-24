@@ -1,35 +1,37 @@
 # RANDOM
 
-## 🐄 PaalBook — niche app for doorstep milkmen (Tamil Nadu)
+## 💊 Marundhu Thunai — the Reddit-way app
 
-**Pivot note:** v1 was a GST bill maker for shops (`billbanao.html`, archived).
-Feedback won: Vyapar/Khatabook already own that market for free — so we picked a
-niche where the product exists (paper notebook) but is **not good enough**:
-the daily milk-delivery round.
+Built from real Reddit complaints (r/AgingParents, r/caregivers,
+r/developersIndia): families coordinating elderly parents' medicines fail with
+shared notes/paper charts because nobody trusts the log — *"did he take it?"*
 
-### What it does
-- **Today:** AM/PM rounds, per-house litres stepper, mark-delivered ✓, progress
-- **Customers:** add/edit/pause, street + WhatsApp no., default AM/PM litres,
-  🐄 cow / 🐃 buffalo rates (per-customer override)
-- **Month Bill:** litres × rate per house, Paid toggle, pending total,
-  WhatsApp month bill, printable month report
-- Data persists on-device (`localStorage`, `paalbook_*` keys); seeded demo data
-  (7 customers, ~2 weeks of deliveries) on first load
+A notes app can't replace this because it has a **schedule engine** (daily /
+alternate / weekly), a **dose state machine** (upcoming → due → overdue →
+taken, stamped with *who* tapped it and when), a **refill run-out calculator**,
+**30-day adherence %**, **BP/sugar trend charting**, and a generated
+**doctor-ready summary** + family WhatsApp digest.
+
+Bilingual Tamil-first for parents (Amma/Appa), managed by adult children
+nearby or abroad. Seeded demo: Lakshmi Amma, 4 medicines, 14 days of history,
+today's Metformin already taken.
 
 ### Monetization (no subscription)
-1. **Donation button** — optional ₹10/20/50/100 via UPI (demo ID `paalbook@okaxis`,
-   replace with your real UPI). Unlocks nothing; pure support + supporter wall.
-2. **Feature unlock = 30-sec unskippable rewarded ad** (demo player built in;
-   swap for AdMob Rewarded in production). Locked: >8 customers, WhatsApp bills,
-   export report. Core daily marking is free forever. Test faster with `?demo=1`.
+- Core dose marking free forever · **Donation button** (₹10–100 UPI, demo ID
+  `marundhuthunai@okaxis`) · Premium unlocks (unlimited meds, doctor export,
+  family digest) via one **30-sec unskippable rewarded ad** (demo player;
+  AdMob in production). Test with `?demo=1` for a 5-sec version.
 
 ### Run it
 ```bash
-python3 -m http.server 8000
-# http://localhost:8000        → real 30-sec ad demo
-# http://localhost:8000/?demo=1 → 5-sec test mode
+python3 -m http.server 8000   # → http://localhost:8000
 ```
-Single file, no dependencies. "Reset demo data" in the footer clears storage.
+Single file, no dependencies, data in `localStorage` (`thunai_*`). Footer has
+"Reset demo data".
 
-📖 **[MONEY-IDEA.md](MONEY-IDEA.md)** — why the pivot, niche analysis, money math,
-ethical guardrails, and production checklist (AdMob, phone login, privacy policy).
+### Archived pivots
+- `paalbook.html` — milk-delivery book (replaced: a notes app can do this)
+- `billbanao.html` — GST bill maker (replaced: Vyapar owns this free)
+
+📖 **[MONEY-IDEA.md](MONEY-IDEA.md)** — Reddit evidence with links, why notes
+lose, competitors/risks, rejected ideas, and the validation plan.

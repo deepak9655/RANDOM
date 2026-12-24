@@ -3,109 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PaalBook 🐄 — Milkman's Monthly Book | பால் புக்</title>
-<meta name="description" content="Free daily milk delivery book for Tamil Nadu paalkaarans. Morning/evening litres, monthly bill, WhatsApp bill. Premium unlocks with a 30-sec ad or support via donation.">
+<title>Marundhu Thunai 💊 — Medicine companion for Amma/Appa | மருந்து துணை</title>
+<meta name="description" content="Shared medicine truth-log for Tamil parents and their children: schedule engine, who-took-it-when proof, refill run-out calculator, BP/sugar trends, doctor summary. Free core; premium unlocks with a 30-sec ad or donation.">
 <style>
-  :root{--green:#15803d;--green2:#166534;--cream:#fff9f0;--ink:#1c2420;--muted:#718078;--line:#e7dfcf;--amber:#f59e0b;--red:#dc2626;--radius:16px}
+  :root{--teal:#0f766e;--teal2:#0b5953;--bg:#f2f7f6;--ink:#16211f;--muted:#687b76;--line:#dce8e4;--amber:#f59e0b;--red:#dc2626;--green:#16a34a;--radius:16px}
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink)}
-  header.top{background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;padding:20px 16px 24px}
-  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
-  .logo{font-size:29px;font-weight:900}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header.top{background:linear-gradient(135deg,#07332e,#0f766e 60%,#14b8a6);color:#fff;padding:20px 16px 24px}
+  .wrap{max-width:800px;margin:0 auto;padding:0 14px}
+  .logo{font-size:28px;font-weight:900}
   .logo span{color:#fde68a}
-  .tag{opacity:.93;line-height:1.5;font-size:14.5px;margin-top:4px;max-width:560px}
+  .tag{opacity:.93;line-height:1.55;font-size:14.5px;margin-top:4px;max-width:600px}
   .topbtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
   .btn{border:none;cursor:pointer;border-radius:12px;padding:12px 17px;font-size:15px;font-weight:800;font-family:inherit}
   .btn-amber{background:var(--amber);color:#1c1203}
-  .btn-green{background:var(--green);color:#fff}
+  .btn-teal{background:var(--teal);color:#fff}
   .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
   .btn-wa{background:#22c55e;color:#fff}
   .btn-block{width:100%}
   .stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-  .stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 13px;min-width:125px}
+  .stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 13px;min-width:135px}
   .stat b{font-size:19px;display:block}
   .stat small{opacity:.87;font-size:12px}
-  /* tabs */
-  nav.tabs{position:sticky;top:0;z-index:20;background:#fffdf7;border-bottom:2px solid var(--line)}
-  .tabsin{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;padding:0 8px}
-  .tabsin button{border:none;background:none;padding:14px 4px;font-size:15px;font-weight:800;font-family:inherit;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
-  .tabsin button.on{color:var(--green2);border-bottom-color:var(--green)}
+  nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--line)}
+  .tabsin{max-width:800px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:0 6px}
+  .tabsin button{border:none;background:none;padding:13px 2px;font-size:13.5px;font-weight:800;font-family:inherit;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+  .tabsin button.on{color:var(--teal2);border-bottom-color:var(--teal)}
+  @media(min-width:560px){.tabsin button{font-size:15px}}
   main{padding:16px 0 8px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px;box-shadow:0 5px 18px rgba(120,90,20,.06)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px;box-shadow:0 5px 18px rgba(15,118,110,.06)}
   .card h2{margin:0 0 3px;font-size:18px}
   .card h2 small{color:var(--muted);font-weight:600;font-size:13px}
   .hint{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 13px}
   label{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:5px}
-  input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fffef9;font-family:inherit}
-  input:focus,select:focus{outline:2px solid #86efac;border-color:var(--green)}
+  input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fbfdfc;font-family:inherit}
+  input:focus,select:focus{outline:2px solid #5eead4;border-color:var(--teal)}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
-  @media(max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.row3{grid-template-columns:1fr 1fr}}
   .field{margin-bottom:12px}
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}
-  .seg button{padding:13px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
-  .seg button.on{border-color:var(--green);background:#dcfce7;color:var(--green2)}
-  .progress{height:11px;background:#f1e9d7;border-radius:99px;overflow:hidden;margin:4px 0 14px}
-  .progress i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#4ade80);width:0%;transition:.3s}
-  /* today rows */
-  .drow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px;background:#fffef9}
-  .drow.done{background:#f0fdf4;border-color:#86efac}
-  .avatar{width:42px;height:42px;border-radius:50%;background:#dcfce7;color:var(--green2);display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}
-  .drow .who{flex:1;min-width:0}
-  .drow .who b{font-size:15.5px}
-  .drow .who small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stepper{display:flex;align-items:center;gap:5px}
-  .stepper button{width:33px;height:36px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:900;cursor:pointer}
-  .stepper .q{min-width:52px;text-align:center;font-weight:900;font-size:14.5px}
-  .stepper .q small{display:block;font-weight:600;color:var(--muted);font-size:10.5px}
-  .markbtn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:19px;cursor:pointer;color:#9ca3af}
-  .markbtn.done{background:var(--green);border-color:var(--green);color:#fff}
-  /* customer rows / month cards */
-  .crow,.mcard{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;background:#fffef9}
-  .crow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-  .crow b,.mcard b{font-size:16px}
-  .crow small,.mcard small{color:var(--muted);font-size:12.5px;line-height:1.6;display:block}
-  .rowbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .progress{height:11px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:4px 0 13px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#2dd4bf);width:0%;transition:.3s}
+  /* dose rows */
+  .dose{display:flex;gap:11px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px;background:#fbfdfc}
+  .dose.taken{background:#f0fdf4;border-color:#86efac}
+  .dose.overdue{background:#fef2f2;border-color:#fca5a5}
+  .dose.due{background:#fffbeb;border-color:#fcd34d}
+  .timebox{flex:none;text-align:center;background:#e6f4f1;border-radius:11px;padding:8px 9px;min-width:66px}
+  .timebox b{font-size:14.5px;display:block}
+  .timebox small{font-size:10.5px;color:var(--muted);font-weight:700}
+  .dose .who{flex:1;min-width:0}
+  .dose .who b{font-size:15.5px}
+  .dose .who small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+  .status{font-size:11px;font-weight:900;border-radius:99px;padding:3px 9px;display:inline-block;margin-top:3px}
+  .st-taken{background:#dcfce7;color:#166534}.st-over{background:#fee2e2;color:#991b1b}.st-due{background:#fde68a;color:#92400e}.st-up{background:#e5e7eb;color:#4b5563}
+  .takebtn{flex:none;border:none;cursor:pointer;border-radius:12px;padding:13px 15px;font-weight:900;font-family:inherit;font-size:14px;background:#fff;border:2px solid var(--line);color:var(--muted)}
+  .takebtn.done{background:var(--green);border-color:var(--green);color:#fff}
+  .takebtn.urgent{border-color:var(--red);color:var(--red);background:#fff}
+  /* medicine cards */
+  .mcard{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;background:#fbfdfc}
+  .mcard b{font-size:16px}
+  .mcard small{color:var(--muted);font-size:12.5px;line-height:1.6;display:block}
+  .refillbar{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:8px 0 5px}
+  .refillbar i{display:block;height:100%;background:var(--teal)}
+  .refillbar i.low{background:#f59e0b}.refillbar i.crit{background:var(--red)}
+  .badge{display:inline-block;font-size:11px;font-weight:900;border-radius:99px;padding:3px 9px;margin-top:5px}
+  .b-ok{background:#dcfce7;color:#166534}.b-soon{background:#fef3c7;color:#92400e}.b-crit{background:#fee2e2;color:#991b1b}
+  .rowbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
   .smallbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px}
   .smallbtn.red{color:var(--red);border-color:#fecaca}
   .smallbtn.wa{background:#22c55e;color:#fff;border-color:#22c55e}
-  .paidpill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:900;cursor:pointer;font-family:inherit;font-size:13px}
-  .paidpill.paid{background:#dcfce7;border-color:var(--green);color:var(--green2)}
-  .mgrid{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .amtbig{font-size:21px;font-weight:900;color:var(--green2);text-align:right}
-  .amtbig small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
   .locktag{font-size:11px;background:#fef3c7;color:#92400e;font-weight:900;border-radius:99px;padding:3px 8px;vertical-align:middle}
-  /* donate */
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .mchip{padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;font-family:inherit;cursor:pointer;font-size:14px}
+  .mchip.on{border-color:var(--teal);background:#ccfbf1;color:var(--teal2)}
+  /* vitals */
+  .vrow{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:8px;background:#fbfdfc;font-size:14px}
+  .vrow small{color:var(--muted);display:block}
+  .legend{display:flex;gap:16px;font-size:12.5px;font-weight:700;color:var(--muted);margin:6px 0}
+  .legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+  /* summary */
+  .sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .sumbox{background:#f0fdfa;border:1px solid var(--line);border-radius:13px;padding:13px}
+  .sumbox b{font-size:21px;color:var(--teal2)}
+  .sumbox small{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-top:2px}
+  table.sum{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.sum th{background:var(--teal);color:#fff;text-align:left;padding:8px}
+  table.sum td{padding:8px;border-bottom:1px solid var(--line)}
   .donate-card{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px solid #fcd34d}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
   .chip{padding:11px 18px;border-radius:999px;border:2px solid #f59e0b;background:#fff;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
   .chip.on{background:var(--amber);color:#1c1203}
   .donorwall{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
   .donorwall span{background:#fff;border:1px solid #fcd34d;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700}
   footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px 16px 36px;line-height:1.7}
   /* modals */
-  .overlay{position:fixed;inset:0;background:rgba(20,30,20,.72);display:none;align-items:center;justify-content:center;padding:15px;z-index:50}
+  .overlay{position:fixed;inset:0;background:rgba(10,30,28,.72);display:none;align-items:center;justify-content:center;padding:15px;z-index:50}
   .overlay.show{display:flex}
   .modal{background:#fff;border-radius:18px;max-width:450px;width:100%;padding:22px;max-height:94vh;overflow:auto}
   .modal h3{margin:0 0 7px;font-size:20px}
   .modal p{line-height:1.6;color:#374151;font-size:14.5px}
-  .adbox{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;border-radius:14px;padding:28px 18px;text-align:center;min-height:180px;display:grid;place-items:center}
+  .adbox{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;border-radius:14px;padding:28px 18px;text-align:center;min-height:175px;display:grid;place-items:center}
   .adbox .adtag{font-size:10.5px;letter-spacing:.15em;opacity:.75;font-weight:800}
   .adbox .admain{font-size:24px;font-weight:900;margin:9px 0 5px;line-height:1.3}
   .adbox .adsub{opacity:.88;font-size:13.5px;line-height:1.5}
   .adprog{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:14px 0 8px}
   .adprog i{display:block;height:100%;background:var(--amber);width:0%}
-  .countdown{font-size:26px;font-weight:900;text-align:center;color:var(--green2)}
-  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(90px);background:#14231a;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;transition:.3s;z-index:60;max-width:93vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .countdown{font-size:26px;font-weight:900;text-align:center;color:var(--teal2)}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(90px);background:#0c2420;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;transition:.3s;z-index:60;max-width:93vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
   .toast.show{transform:translateX(-50%) translateY(0)}
-  /* print (month report) */
   #printArea{display:none}
   @media print{
     body>*{display:none!important}
-    #printArea{display:block!important;font-family:Arial,sans-serif;color:#000}
+    #printArea{display:block!important;font-family:Arial,sans-serif;color:#000;padding:8px}
     #printArea table{width:100%;border-collapse:collapse;font-size:13px}
     #printArea th,#printArea td{border:1px solid #999;padding:7px;text-align:left}
-    #printArea th:last-child,#printArea td:last-child,#printArea td.num{text-align:right}
   }
 </style>
 </head>
@@ -113,24 +124,25 @@
 
 <header class="top">
   <div class="wrap">
-    <div class="logo">Paal<span>Book</span> 🐄🥛</div>
-    <div class="tag"><b>பால்காரன் புக்</b> — daily milk delivery notebook replacement for Tamil Nadu doorstep sellers. Morning/evening litres, month-end bill, WhatsApp bill. No GST. No invoice. Just your daily round.</div>
+    <div class="logo">Marundhu<span>Thunai</span> 💊</div>
+    <div class="tag"><b>மருந்து துணை</b> — one shared truth-log for Amma/Appa's medicines. Children set the schedule from anywhere; whoever is with them taps <b>Taken ✓</b> with name + time. No more <i>"did they take it?"</i> anxiety. Refill run-out dates and adherence calculated automatically — a notes app can't do this.</div>
     <div class="topbtns">
       <button class="btn btn-amber" onclick="openDonate()">❤️ Support — Donate</button>
-      <button class="btn btn-ghost" onclick="switchTab('customers')">👥 My customers</button>
+      <button class="btn btn-ghost" onclick="switchTab('summary')">👨‍⚕️ Doctor summary</button>
     </div>
     <div class="stats">
-      <div class="stat"><b id="statCust">0</b><small>Customers</small></div>
-      <div class="stat"><b id="statToday">0 L</b><small>Today's litres (marked)</small></div>
-      <div class="stat"><b id="statMonthDue">₹0</b><small>To collect this month</small></div>
+      <div class="stat"><b id="statToday">—</b><small>Today's doses taken</small></div>
+      <div class="stat"><b id="statAdh">—</b><small>30-day adherence</small></div>
+      <div class="stat"><b id="statRefill">—</b><small>Refill alerts</small></div>
     </div>
   </div>
 </header>
 
 <nav class="tabs"><div class="tabsin">
-  <button id="tabbtn-today" class="on" onclick="switchTab('today')">🥛 Today</button>
-  <button id="tabbtn-customers" onclick="switchTab('customers')">👥 Customers</button>
-  <button id="tabbtn-month" onclick="switchTab('month')">🧾 Month Bill</button>
+  <button id="tabbtn-today" class="on" onclick="switchTab('today')">💊 Today</button>
+  <button id="tabbtn-meds" onclick="switchTab('meds')">🩺 Medicines</button>
+  <button id="tabbtn-vitals" onclick="switchTab('vitals')">❤️ Vitals</button>
+  <button id="tabbtn-summary" onclick="switchTab('summary')">👨‍⚕️ Summary</button>
 </div></nav>
 
 <main class="wrap">
@@ -138,81 +150,115 @@
   <!-- TODAY -->
   <section id="tab-today">
     <div class="card">
-      <h2>⚙️ Your rates <small>• உங்கள் விலை</small></h2>
-      <p class="hint">Cow / buffalo milk rate per litre. Change anytime — month bill uses each customer's own rate.</p>
+      <h2>👨‍👩‍👧 Family <small>• குடும்பம்</small></h2>
+      <p class="hint">Parent takes medicines at home. Children (near or abroad) manage the schedule here. Whoever taps "Taken" is recorded by name + time — that's the trust a shared note can't give.</p>
       <div class="row3">
-        <div class="field"><label>Your name</label><input id="setName" placeholder="e.g. Subburaj"></div>
-        <div class="field"><label>🐄 Cow ₹/litre</label><input id="setCow" type="number" min="0" step="any"></div>
-        <div class="field"><label>🐃 Buffalo ₹/litre</label><input id="setBuff" type="number" min="0" step="any"></div>
+        <div class="field"><label>Parent's name</label><input id="setParent" placeholder="e.g. Lakshmi Amma"></div>
+        <div class="field"><label>Child's name</label><input id="setChild" placeholder="e.g. Priya (daughter)"></div>
+        <div class="field"><label>Family WhatsApp no.</label><input id="setFamPhone" placeholder="98765 43210"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Conditions</label><input id="setCond" placeholder="Diabetes, BP"></div>
+        <div class="field"><label>Allergies ⚠️</label><input id="setAllergy" placeholder="e.g. Sulfa drug"></div>
       </div>
     </div>
 
     <div class="card">
-      <h2>🌅 Today's delivery <small>• இன்றைய டெலிவரி</small></h2>
-      <p class="hint">Tap <b>✓</b> when delivered. − / + changes litres for that house today only.</p>
-      <div class="seg">
-        <button id="segAM" class="on" onclick="setSession('AM')">🌅 Morning (AM)</button>
-        <button id="segPM" onclick="setSession('PM')">🌇 Evening (PM)</button>
-      </div>
-      <div class="field"><label>Date</label><input id="todayDate" type="date" onchange="drafts={};renderToday()"></div>
-      <div style="font-weight:800;font-size:14px" id="todayProgressText">0 / 0 delivered</div>
+      <h2>💊 Today's doses <small>• இன்றைய மருந்து</small></h2>
+      <p class="hint">Red = dose time passed &gt;1 hr ago with no <b>Taken ✓</b> — that's your family's alert moment.</p>
+      <div class="field"><label>Who is marking?</label><select id="markerBy" onchange="renderToday()"></select></div>
+      <div class="field"><label>Date</label><input id="todayDate" type="date" onchange="renderToday()"></div>
+      <div style="font-weight:800;font-size:14px" id="todayProgressText">—</div>
       <div class="progress"><i id="todayProgressBar"></i></div>
-      <div id="todayList"></div>
+      <div id="doseList"></div>
     </div>
   </section>
 
-  <!-- CUSTOMERS -->
-  <section id="tab-customers" style="display:none">
+  <!-- MEDICINES -->
+  <section id="tab-meds" style="display:none">
     <div class="card">
-      <h2 id="custFormTitle">➕ Add customer <small>• வாடிக்கையாளர் சேர்</small></h2>
-      <p class="hint">Free plan: first <b>8 customers</b>. Adding more unlocks with one 30-sec ad (once, permanent) — or support us with a donation ❤️.</p>
-      <div class="field"><label>Customer name *</label><input id="cName" placeholder="e.g. Lakshmi Akka"></div>
+      <h2 id="medFormTitle">➕ Add medicine <small>• மருந்து சேர்</small></h2>
+      <p class="hint">Free: up to <b>3 medicines</b>. More unlocks permanently with one 30-sec ad. Refill date is auto-calculated from tablets left ÷ doses per day.</p>
       <div class="row2">
-        <div class="field"><label>Street / Area</label><input id="cArea" placeholder="e.g. Kovil Street"></div>
-        <div class="field"><label>WhatsApp number</label><input id="cPhone" placeholder="98765 43210"></div>
+        <div class="field"><label>Medicine name *</label><input id="mName" placeholder="e.g. Metformin"></div>
+        <div class="field"><label>Strength</label><input id="mStrength" placeholder="500 mg"></div>
       </div>
       <div class="row3">
-        <div class="field"><label>🌅 Morning litres</label><input id="cAm" type="number" min="0" step="0.25" placeholder="1"></div>
-        <div class="field"><label>🌇 Evening litres</label><input id="cPm" type="number" min="0" step="0.25" placeholder="0"></div>
-        <div class="field"><label>Milk type</label>
-          <select id="cType" onchange="document.getElementById('cRate').placeholder='Rate ₹/L (blank = '+document.getElementById('cType').value+')'"><option value="cow">🐄 Cow</option><option value="buffalo">🐃 Buffalo</option></select>
+        <div class="field"><label>Dose</label><input id="mDose" placeholder="1 tablet" value="1 tablet"></div>
+        <div class="field"><label>How often?</label>
+          <select id="mFreq"><option value="daily">Every day</option><option value="alternate">Alternate days</option><option value="weekly">Weekly (same day)</option></select>
+        </div>
+        <div class="field"><label>Weekly day</label>
+          <select id="mWeekday"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select>
         </div>
       </div>
-      <div class="field"><label>Rate ₹/litre (optional — else your standard rate)</label><input id="cRate" type="number" min="0" step="any" placeholder="Rate ₹/L (blank = cow)"></div>
-      <button class="btn btn-green btn-block" id="custSubmitBtn" onclick="submitCustomer(false)">➕ Add customer</button>
-      <button class="btn btn-ghost btn-block" id="custCancelBtn" style="margin-top:8px;display:none" onclick="cancelEdit()">Cancel edit</button>
+      <div class="row3">
+        <div class="field"><label>⏰ Dose time 1 *</label><input id="mTime1" type="time" value="08:00"></div>
+        <div class="field"><label>⏰ Dose time 2</label><input id="mTime2" type="time"></div>
+        <div class="field"><label>⏰ Dose time 3</label><input id="mTime3" type="time"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>Tablets left in strip/box</label><input id="mTablets" type="number" min="0" step="any" placeholder="e.g. 18"></div>
+        <div class="field"><label>Full strip size</label><input id="mStrip" type="number" min="1" step="any" placeholder="30"></div>
+        <div class="field"><label>Note</label><input id="mNote" placeholder="with food / before food"></div>
+      </div>
+      <button class="btn btn-teal btn-block" id="medSubmitBtn" onclick="submitMedicine(false)">➕ Add medicine</button>
+      <button class="btn btn-ghost btn-block" id="medCancelBtn" style="margin-top:8px;display:none" onclick="cancelMedEdit()">Cancel edit</button>
     </div>
 
     <div class="card">
-      <h2>👥 Customers <small id="custCountText"></small></h2>
-      <p class="hint">Paused customers don't appear in today's round.</p>
-      <div id="custList"></div>
+      <h2>🩺 Medicines <small id="medCountText"></small></h2>
+      <div id="medList"></div>
     </div>
   </section>
 
-  <!-- MONTH -->
-  <section id="tab-month" style="display:none">
+  <!-- VITALS -->
+  <section id="tab-vitals" style="display:none">
     <div class="card">
-      <h2>🧾 Month bill <small>• மாத கணக்கு</small></h2>
-      <p class="hint">Litres × rate = amount per house. Tap <b>Paid ✓</b> when they pay. Sending the bill on WhatsApp &amp; exporting the report unlock with a 30-sec ad.</p>
-      <div class="field"><label>Month</label><input id="mMonth" type="month" onchange="renderMonth()"></div>
-      <div class="row3" style="text-align:center">
-        <div><b id="mTotalLitres" style="font-size:20px">0 L</b><br><small style="color:var(--muted)">Total litres</small></div>
-        <div><b id="mTotalAmt" style="font-size:20px">₹0</b><br><small style="color:var(--muted)">Total to collect</small></div>
-        <div><b id="mPendingAmt" style="font-size:20px;color:#dc2626">₹0</b><br><small style="color:var(--muted)">Pending (unpaid)</small></div>
+      <h2>❤️ BP / Sugar trend <small>• உடல் நிலை</small></h2>
+      <p class="hint">Enter readings when checked (home BP machine / sugar test). The chart + averages are computed for you — and go into the doctor summary.</p>
+      <div class="row3">
+        <div class="field"><label>Date</label><input id="vDate" type="date"></div>
+        <div class="field"><label>Systolic (BP ↑)</label><input id="vSys" type="number" placeholder="138"></div>
+        <div class="field"><label>Diastolic (BP ↓)</label><input id="vDia" type="number" placeholder="85"></div>
       </div>
-      <div class="row2" style="margin-top:16px">
-        <button class="btn btn-ghost" id="exportBtn" onclick="exportReport()">📄 Export report 🔒</button>
-        <button class="btn btn-wa" onclick="toast('Pick a customer below and tap 💬 Send bill — opens WhatsApp with their month bill ready.')">💬 WhatsApp bills</button>
+      <div class="row3">
+        <div class="field"><label>Sugar (mg/dL)</label><input id="vSugar" type="number" placeholder="142"></div>
+        <div class="field"><label>Weight (kg)</label><input id="vWeight" type="number" step="any" placeholder="62"></div>
+        <div class="field" style="display:grid;align-items:end"><button class="btn btn-teal btn-block" onclick="addVital()">➕ Add reading</button></div>
+      </div>
+      <div id="vitalChartWrap"></div>
+      <div id="vitalMeta" class="hint" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>📋 Recent readings</h2>
+      <div id="vitalList"></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="tab-summary" style="display:none">
+    <div class="card">
+      <h2>👨‍⚕️ Doctor summary <small>• டாக்டர் குறிப்பு</small></h2>
+      <p class="hint">Auto-generated from the medicine log — list, adherence, vitals averages, refill status. Export/print unlocks with one 30-sec ad. Show this at every clinic visit.</p>
+      <div class="sumgrid">
+        <div class="sumbox"><b id="sumAdh">—</b><small>30-day adherence</small></div>
+        <div class="sumbox"><b id="sumDoses">—</b><small>Doses taken (30d)</small></div>
+        <div class="sumbox"><b id="sumBP">—</b><small>Avg BP (last 7 readings)</small></div>
+        <div class="sumbox"><b id="sumSugar">—</b><small>Avg sugar (last 7)</small></div>
+      </div>
+      <div id="sumPreview"></div>
+      <div class="row2" style="margin-top:15px">
+        <button class="btn btn-teal" id="exportBtn" onclick="exportSummary()">📄 Export / Print 🔒</button>
+        <button class="btn btn-wa" id="digestBtn" onclick="sendFamilyDigest()">💬 Family WhatsApp 🔒</button>
       </div>
     </div>
-    <div id="monthList"></div>
   </section>
 
   <!-- DONATE -->
   <section class="card donate-card">
-    <h2>❤️ PaalBook is free for working people</h2>
-    <p class="hint" style="color:#6b4e12">No subscription. Core features stay free forever. Premium features unlock with one voluntary 30-sec ad — <b>or</b> if PaalBook saved your time, buy the developer a tea. Any amount, only if you wish. 🙏</p>
+    <h2>❤️ Free for caring families</h2>
+    <p class="hint" style="color:#6b4e12">No subscription — Metisafe-style ₹599/month is what families complained about on Reddit. Dose marking is free forever. Premium unlocks with one voluntary 30-sec ad, <b>or</b> support us with a one-time donation instead. 🙏</p>
     <button class="btn btn-amber btn-block" onclick="openDonate()">☕ Donate ₹10 / ₹20 / ₹50</button>
     <div id="donorWallWrap"></div>
   </section>
@@ -220,23 +266,22 @@
 </main>
 
 <footer>
-  PaalBook — made for doorstep milk sellers of Tamil Nadu 🐄<br>
-  Your data stays only on this phone (demo storage). Production version: login + cloud backup.<br>
+  Marundhu Thunai — built the Reddit way: from real caregiver complaints.<br>
+  ⚠️ Not medical advice. Always follow your doctor's prescription; this app only organises the schedule.<br>
+  Demo data stays on this device. Production: private family account + cloud sync + phone notifications.<br>
   <button class="smallbtn" onclick="resetDemo()" style="margin-top:8px">↺ Reset demo data</button>
 </footer>
 
-<!-- ============ 30-SEC UNSKIPPABLE AD MODAL ============ -->
+<!-- 30-SEC AD MODAL -->
 <div class="overlay" id="adModal">
   <div class="modal" role="dialog" aria-label="Advertisement">
     <h3>📺 <span id="adUnlockLabel">Unlock this feature</span></h3>
-    <p style="margin-top:0">Watch this short ad to unlock — <b>thank you for supporting a free app</b>. In production this is Google AdMob Rewarded video; the user chooses to watch.</p>
-    <div class="adbox">
-      <div>
-        <div class="adtag">DEMO AD • ADVERTISEMENT</div>
-        <div class="admain" id="adMain">☕ Fresh filter coffee near you</div>
-        <div class="adsub" id="adSub">Demo advertiser slot — your AdMob ad appears here.<br>Reward unlocks in a few seconds…</div>
-      </div>
-    </div>
+    <p style="margin-top:0">Watch this short ad to unlock — thank you for keeping this free for families. In production this is Google <b>AdMob Rewarded</b>; the user always chooses to watch.</p>
+    <div class="adbox"><div>
+      <div class="adtag">DEMO AD • ADVERTISEMENT</div>
+      <div class="admain" id="adMain">☕ Fresh filter coffee near you</div>
+      <div class="adsub" id="adSub">Demo advertiser slot — real AdMob ad appears here.</div>
+    </div></div>
     <div class="adprog"><i id="adProgress"></i></div>
     <div class="countdown" id="adCountdown">0:30</div>
     <p id="adStatus" style="text-align:center;margin:6px 0 12px">⏳ Unskippable — reward in <b>30s</b>…</p>
@@ -245,13 +290,13 @@
   </div>
 </div>
 
-<!-- ============ DONATION MODAL ============ -->
+<!-- DONATE MODAL -->
 <div class="overlay" id="donateModal">
   <div class="modal" role="dialog" aria-label="Donate">
-    <h3>❤️ Support PaalBook</h3>
-    <p style="margin-top:0">Optional donation — unlocks nothing, needed for nothing. It just keeps PaalBook free for milkmen who can't pay subscriptions. Thank you! 🙏</p>
+    <h3>❤️ Support Marundhu Thunai</h3>
+    <p style="margin-top:0">Optional donation — unlocks nothing, needed for nothing. It keeps core medicine tracking free for families who can't pay subscriptions. Nandri! 🙏</p>
     <label>Choose amount</label>
-    <div class="chips" id="donateChips">
+    <div class="chips" id="donateChips" style="margin:4px 0 12px">
       <button class="chip" onclick="setDonateAmt(10,this)">₹10 ☕</button>
       <button class="chip on" onclick="setDonateAmt(20,this)">₹20</button>
       <button class="chip" onclick="setDonateAmt(50,this)">₹50</button>
@@ -259,13 +304,13 @@
     </div>
     <label>Pay to UPI ID (demo — replace with yours)</label>
     <div style="display:flex;gap:8px">
-      <input id="donateUpi" value="paalbook@okaxis" readonly style="flex:1">
+      <input id="donateUpi" value="marundhuthunai@okaxis" readonly style="flex:1">
       <button class="smallbtn" onclick="copyDonateUPI()">Copy</button>
     </div>
     <a id="donatePayLink" href="#" style="display:block;margin-top:13px;text-decoration:none">
-      <button class="btn btn-green btn-block">📱 Pay <span id="donatePayAmt">₹20</span> via UPI app</button>
+      <button class="btn btn-teal btn-block">📱 Pay <span id="donatePayAmt">₹20</span> via UPI app</button>
     </a>
-    <div class="field" style="margin-top:15px"><label>Your name (optional, for supporter wall)</label><input id="donorName" placeholder="e.g. Subburaj"></div>
+    <div class="field" style="margin-top:15px"><label>Your name (optional, for supporter wall)</label><input id="donorName" placeholder="e.g. Priya"></div>
     <button class="btn btn-amber btn-block" onclick="donated()">✅ I've donated — thank you!</button>
     <button class="btn btn-ghost btn-block" style="margin-top:9px" onclick="closeModal('donateModal')">Maybe later</button>
   </div>
@@ -277,279 +322,363 @@
 <script>
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-const AD_SECONDS=params.get("demo")?5:30;               // production AdMob slot replaces this demo player
-const FREE_CUSTOMER_LIMIT=8;
-const K={cust:"paalbook_cust_v1",del:"paalbook_del_v1",set:"paalbook_set_v1",unl:"paalbook_unlock_v1",paid:"paalbook_paid_v1",don:"paalbook_donors_v1"};
+const AD_SECONDS=params.get("demo")?5:30;
+const FREE_MED_LIMIT=3;
+const K={med:"thunai_meds_v1",log:"thunai_logs_v1",set:"thunai_set_v1",unl:"thunai_unlock_v1",vit:"thunai_vitals_v1",don:"thunai_donors_v1"};
 
 function loadJSON(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch(e){return f}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function localYMD(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(dateStr,n){const d=new Date(dateStr+"T00:00:00");d.setDate(d.getDate()+n);return localYMD(d)}
+function dayDiff(a,b){return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000)}
 function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
-function fmtL(n){return (Math.round(n*100)/100).toString().replace(/\.?0+$/,"")+" L"}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function uid(){return "c"+Date.now().toString(36)+Math.floor(Math.random()*999)}
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3600)}
+function uid(){return "m"+Date.now().toString(36)+Math.floor(Math.random()*999)}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3800)}
+function fmtTime(t){const[h,m]=t.split(":").map(Number);const ap=h>=12?"PM":"AM";const hh=h%12||12;return hh+":"+String(m).padStart(2,"0")+" "+ap}
 
 /* ---------- state ---------- */
-let customers=[], deliveries={}, paid={}, unlocks={}, donors=[];
-let settings={name:"",cowRate:65,buffaloRate:80};
-let session="AM", drafts={}, editingId=null, pending=null, donateAmt=20;
-let adTimer=null;
+let meds=[], logs={}, vitals=[], donors=[], unlocks={};
+let settings={parent:"Lakshmi Amma",child:"Priya (daughter)",famPhone:"9000000009",cond:"Diabetes, BP",allergy:"Sulfa drug"};
+let editingId=null, pending=null, donateAmt=20, adTimer=null;
 
-function defaultRate(c){return c.rate?+c.rate:(c.type==="buffalo"?+settings.buffaloRate:+settings.cowRate)}
-function delKey(date,cid,sess){return date+"|"+cid+"|"+sess}
 function seed(){
-  const now=new Date(), month=localYMD(now).slice(0,7);
-  customers=[
-    {id:"seed1",name:"Murugan Anna",area:"Kovil Street",phone:"9000000001",am:1,pm:0,type:"cow",rate:"",active:true},
-    {id:"seed2",name:"Lakshmi Akka",area:"Bazaar Road",phone:"9000000002",am:1.5,pm:0.5,type:"cow",rate:"",active:true},
-    {id:"seed3",name:"Ramesh",area:"Gandhi Nagar",phone:"9000000003",am:2,pm:0,type:"buffalo",rate:"",active:true},
-    {id:"seed4",name:"Selvi",area:"Mosque Street",phone:"9000000004",am:0.5,pm:0,type:"cow",rate:"60",active:true},
-    {id:"seed5",name:"Kumar",area:"Temple Street",phone:"9000000005",am:1,pm:1,type:"buffalo",rate:"",active:true},
-    {id:"seed6",name:"Priya",area:"School Road",phone:"9000000006",am:1,pm:0,type:"cow",rate:"",active:true},
-    {id:"seed7",name:"Velu (travel)",area:"Station Road",phone:"9000000007",am:1,pm:0,type:"cow",rate:"",active:false},
+  const today=localYMD(new Date()), start30=addDays(today,-30);
+  meds=[
+    {id:"s1",name:"Metformin",strength:"500 mg",dose:"1 tablet",freq:"daily",weekday:1,times:["08:00","20:00"],tablets:18,strip:30,perDose:1,note:"with food",active:true,start:start30},
+    {id:"s2",name:"Telmisartan",strength:"40 mg",dose:"1 tablet",freq:"daily",weekday:1,times:["07:30"],tablets:7,strip:30,perDose:1,note:"before food",active:true,start:start30},
+    {id:"s3",name:"Atorvastatin",strength:"10 mg",dose:"1 tablet",freq:"daily",weekday:1,times:["21:00"],tablets:22,strip:30,perDose:1,note:"at night",active:true,start:start30},
+    {id:"s4",name:"Vitamin D3",strength:"60,000 IU",dose:"1 capsule",freq:"weekly",weekday:0,times:["09:00"],tablets:3,strip:4,perDose:1,note:"after breakfast, Sunday",active:true,start:start30},
   ];
-  deliveries={};
-  const today=now.getDate();
-  customers.filter(c=>c.active).forEach(c=>{
-    for(let d=1;d<today;d++){
-      const date=month+"-"+String(d).padStart(2,"0");
-      if(c.am>0) deliveries[delKey(date,c.id,"AM")]=c.am;
-      if(c.pm>0 && d%2===0) deliveries[delKey(date,c.id,"PM")]=c.pm;
-    }
-  });
-  // today morning: first two already delivered
-  ["seed1","seed2"].forEach(id=>{const c=customers.find(x=>x.id===id); deliveries[delKey(localYMD(now),id,"AM")]=c.am});
-  settings={name:"Subburaj",cowRate:65,buffaloRate:80};
-  save(K.cust,customers); save(K.del,deliveries); save(K.set,settings);
+  logs={};
+  // past 14 days: mostly taken (~85%), deterministic pseudo-random misses
+  let seedN=7;
+  const rnd=()=>{seedN=(seedN*48271)%2147483647;return seedN/2147483647};
+  for(let d=-14;d<=-1;d++){
+    const date=addDays(today,d);
+    meds.forEach(m=>{
+      if(!scheduleMatches(m,date)) return;
+      m.times.forEach(t=>{
+        if(rnd()>0.15) logs[date+"|"+m.id+"|"+t]={by:m.id==="s2"?"Priya (daughter)":settings.parent,at:t};
+      });
+    });
+  }
+  // today: Metformin morning already taken by Amma herself
+  logs[today+"|s1|08:00"]={by:settings.parent,at:"08:03"};
+  const sugars=[142,138,151,129,144,136,158,133,140,147,131,139,143,137];
+  const syss=[138,134,142,130,136,132,145,129,135,140,131,133,137,134];
+  vitals=sugars.map((s,i)=>({date:addDays(today,-(13-i)),sys:syss[i],dia:84+(i%4),sugar:s,weight:62-(i===13?0.4:0)}));
+  save(K.med,meds); save(K.log,logs); save(K.vit,vitals); save(K.set,settings);
 }
 function loadAll(){
-  customers=loadJSON(K.cust,null);
-  if(!customers){seed();}
-  deliveries=loadJSON(K.del,{});
-  settings={...settings,...(loadJSON(K.set,{})||{})};
-  paid=loadJSON(K.paid,{});
+  meds=loadJSON(K.med,null);
+  if(!meds) seed();
+  logs=loadJSON(K.log,{});
+  vitals=loadJSON(K.vit,[]);
+  settings={...settings,...(loadJSON(K.set,{}))};
   unlocks=loadJSON(K.unl,{});
   donors=loadJSON(K.don,[]);
 }
-function persist(){save(K.cust,customers);save(K.del,deliveries);save(K.set,settings);save(K.paid,paid);save(K.unl,unlocks);save(K.don,donors)}
+function persist(){save(K.med,meds);save(K.log,logs);save(K.vit,vitals);save(K.set,settings);save(K.unl,unlocks);save(K.don,donors)}
+
+/* ---------- schedule engine (what notes apps can't do) ---------- */
+function scheduleMatches(m,date){
+  if(m.start && date<m.start) return false;
+  if(m.freq==="daily") return true;
+  if(m.freq==="alternate"){const s=m.start||date;return dayDiff(s,date)%2===0}
+  if(m.freq==="weekly") return new Date(date+"T00:00:00").getDay()===+m.weekday;
+  return true;
+}
+function dosesOn(date){
+  const out=[];
+  meds.filter(m=>m.active).forEach(m=>{
+    if(!scheduleMatches(m,date)) return;
+    m.times.forEach(t=>out.push({med:m,time:t,key:date+"|"+m.id+"|"+t}));
+  });
+  return out.sort((a,b)=>a.time.localeCompare(b.time));
+}
+function doseStatus(d,date){
+  const log=logs[d.key];
+  if(log) return {k:"taken",label:"Taken ✓ "+fmtTime(log.at)+(log.by?" · by "+log.by:""),cls:"st-taken"};
+  if(date<localYMD(new Date())) return {k:"missed",label:"Missed ✗",cls:"st-over"};
+  if(date===localYMD(new Date())){
+    const now=new Date(), nowMin=now.getHours()*60+now.getMinutes();
+    const[h,mi]=d.time.split(":").map(Number), dm=h*60+mi;
+    if(nowMin>dm+60) return {k:"overdue",label:"⚠ Overdue — not taken",cls:"st-over"};
+    if(nowMin>=dm) return {k:"due",label:"Due now — tap Taken after giving",cls:"st-due"};
+  }
+  return {k:"up",label:"Upcoming",cls:"st-up"};
+}
+function refillInfo(m){
+  const raw=m.times.length||1;
+  const eff=m.freq==="alternate"?raw/2:m.freq==="weekly"?raw/7:raw;
+  const perDose=+m.perDose||1;
+  const daysLeft=(+m.tablets||0)/perDose/eff;
+  const runout=addDays(localYMD(new Date()),Math.floor(daysLeft));
+  const pct=m.strip?Math.min(100,(+m.tablets||0)/+m.strip*100):0;
+  let level="ok",label="Refill in "+Math.floor(daysLeft)+" days ("+runout+")";
+  if(daysLeft<=0){level="crit";label="OUT OF STOCK — buy today!"}
+  else if(daysLeft<=5){level="crit";label="⚠ Refill NOW — runs out "+runout+" ("+Math.floor(daysLeft)+"d left)"}
+  else if(daysLeft<=10){level="soon";label="Refill soon — runs out "+runout+" ("+Math.floor(daysLeft)+"d left)"}
+  return {daysLeft,runout,pct,level,label};
+}
+function adherence(days){
+  const today=localYMD(new Date()); let exp=0,taken=0;
+  for(let d=-(days-1);d<=0;d++){
+    const date=addDays(today,d);
+    dosesOn(date).forEach(dose=>{exp++; if(logs[dose.key]) taken++});
+  }
+  return {exp,taken,pct:exp?Math.round(taken/exp*100):0};
+}
 
 /* ---------- tabs ---------- */
 function switchTab(name){
-  ["today","customers","month"].forEach(t=>{
+  ["today","meds","vitals","summary"].forEach(t=>{
     $("tab-"+t).style.display=t===name?"block":"none";
     $("tabbtn-"+t).classList.toggle("on",t===name);
   });
-  if(name==="month") renderMonth();
+  if(name==="summary") renderSummary();
+  if(name==="vitals") renderVitals();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* ---------- TODAY ---------- */
-function setSession(s){session=s;drafts={};$("segAM").classList.toggle("on",s==="AM");$("segPM").classList.toggle("on",s==="PM");renderToday()}
-function draftQty(c){
-  const k=c.id+"-"+session;
-  if(drafts[k]!=null) return drafts[k];
-  const rec=deliveries[delKey($("todayDate").value,c.id,session)];
-  if(rec!=null) return rec;
-  return session==="AM"?(+c.am||0):(+c.pm||0);
-}
-function stepQty(cid,delta){
-  const c=customers.find(x=>x.id===cid); if(!c) return;
-  let q=Math.max(0,Math.round((draftQty(c)+delta)*100)/100);
-  drafts[cid+"-"+session]=q;
-  const k=delKey($("todayDate").value,cid,session);
-  if(deliveries[k]!=null){deliveries[k]=q;persist()}
-  renderToday();
-}
-function toggleDone(cid){
-  const k=delKey($("todayDate").value,cid,session);
-  if(deliveries[k]!=null){delete deliveries[k]}
-  else{deliveries[k]=draftQty(customers.find(x=>x.id===cid))}
+function markTaken(key){
+  const marker=$("markerBy").value||settings.parent;
+  if(logs[key]){delete logs[key]; toast("Undone — dose marked as not taken")}
+  else{
+    const now=new Date();
+    logs[key]={by:marker,at:String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")};
+    toast("✓ Taken — recorded for "+marker+" at "+fmtTime(logs[key].at));
+  }
   persist(); renderToday(); renderStats();
 }
 function renderToday(){
-  const date=$("todayDate").value, list=customers.filter(c=>c.active);
-  let doneCount=0, litres=0;
-  $("todayList").innerHTML=list.length?list.map(c=>{
-    const k=delKey(date,c.id,session), done=deliveries[k]!=null, q=draftQty(c);
-    if(done){doneCount++; litres+=+deliveries[k]}
-    const def=session==="AM"?(+c.am||0):(+c.pm||0);
-    return `<div class="drow ${done?"done":""}">
-      <div class="avatar">${esc((c.name||"?")[0].toUpperCase())}</div>
-      <div class="who"><b>${esc(c.name)}</b><small>${esc(c.area||"")} · ${c.type==="buffalo"?"🐃 Buffalo":"🐄 Cow"} · default ${def} L</small></div>
-      <div class="stepper">
-        <button onclick="stepQty('${c.id}',-0.5)" aria-label="Less">−</button>
-        <div class="q">${q} L<small>${inr(q*defaultRate(c))}</small></div>
-        <button onclick="stepQty('${c.id}',0.5)" aria-label="More">+</button>
-      </div>
-      <button class="markbtn ${done?"done":""}" onclick="toggleDone('${c.id}')" title="${done?"Delivered — tap to undo":"Mark delivered"}">${done?"✓":"✓"}</button>
+  const date=$("todayDate").value||localYMD(new Date());
+  const doses=dosesOn(date);
+  let taken=0;
+  $("doseList").innerHTML=doses.length?doses.map(d=>{
+    const st=doseStatus(d,date); if(st.k==="taken") taken++;
+    const m=d.med;
+    return `<div class="dose ${st.k==="taken"?"taken":st.k==="overdue"||st.k==="missed"?"overdue":st.k==="due"?"due":""}">
+      <div class="timebox"><b>${fmtTime(d.time)}</b><small>${esc(m.dose||"")}</small></div>
+      <div class="who"><b>${esc(m.name)} ${esc(m.strength||"")}</b>
+        <small>${esc(m.note||"")} · ${m.freq==="weekly"?"weekly":m.freq==="alternate"?"alternate days":"daily"}</small>
+        <span class="status ${st.cls}">${esc(st.label)}</span></div>
+      <button class="takebtn ${st.k==="taken"?"done":st.k==="overdue"?"urgent":""}" onclick="markTaken('${d.key}')">${st.k==="taken"?"✓ Taken":"✓ Taken"}</button>
     </div>`;
-  }).join(""):`<p style="color:var(--muted)">No active customers yet. Go to the <b>Customers</b> tab and add your first house! 🐄</p>`;
-  // recompute marked litres exactly (renderStats uses same date)
-  $("todayProgressText").textContent=`${doneCount} / ${list.length} delivered (${session==="AM"?"🌅 Morning":"🌇 Evening"})`;
-  $("todayProgressBar").style.width=list.length?(doneCount/list.length*100)+"%":"0%";
-  renderStats();
+  }).join(""):`<p style="color:var(--muted)">No medicines scheduled for this date. Check the Medicines tab 💊</p>`;
+  $("todayProgressText").textContent=`${taken} / ${doses.length} doses taken`;
+  $("todayProgressBar").style.width=doses.length?(taken/doses.length*100)+"%":"0%";
 }
 function renderStats(){
-  const now=new Date(), today=localYMD(now), month=today.slice(0,7);
-  const todaysLitres=Object.entries(deliveries).filter(([k])=>k.startsWith(today)).reduce((s,[,v])=>s+(+v||0),0);
-  let due=0;
-  customers.filter(c=>c.active).forEach(c=>{ if(!paid[month+"|"+c.id]) due+=monthAmount(c,month).amount });
-  $("statCust").textContent=customers.filter(c=>c.active).length;
-  $("statToday").textContent=fmtL(todaysLitres);
-  $("statMonthDue").textContent=inr(due);
+  const today=localYMD(new Date()), doses=dosesOn(today);
+  const taken=doses.filter(d=>logs[d.key]).length;
+  $("statToday").textContent=taken+" / "+doses.length;
+  const a=adherence(30);
+  $("statAdh").textContent=a.pct+"%";
+  const alerts=meds.filter(m=>m.active&&refillInfo(m).level!=="ok").length;
+  $("statRefill").textContent=alerts?alerts+" urgent":"All OK ✓";
+}
+function buildMarkerOptions(){
+  const sel=$("markerBy"), cur=sel.value;
+  const opts=[settings.parent||"Amma herself",settings.child||"Child"];
+  sel.innerHTML=opts.map(o=>`<option ${o===cur?"selected":""}>${esc(o)}</option>`).join("");
+}
+function saveFamilySettings(){
+  settings.parent=$("setParent").value.trim()||settings.parent;
+  settings.child=$("setChild").value.trim()||settings.child;
+  settings.famPhone=$("setFamPhone").value.trim().replace(/\D/g,"");
+  settings.cond=$("setCond").value.trim();
+  settings.allergy=$("setAllergy").value.trim();
+  persist(); buildMarkerOptions(); renderSummary(); renderMeds();
 }
 
-/* ---------- CUSTOMERS ---------- */
-function submitCustomer(force){
-  const name=$("cName").value.trim();
-  if(!name){toast("Customer name is required.");return}
+/* ---------- MEDICINES ---------- */
+function submitMedicine(force){
+  const name=$("mName").value.trim();
+  if(!name){toast("Medicine name is required.");return}
   const isNew=!editingId;
-  if(isNew && customers.length>=FREE_CUSTOMER_LIMIT && !unlocks.extraCustomers && !force){
-    requestUnlock("extraCustomers","Add customer beyond free limit (8)");
-    return;
+  if(isNew && meds.length>=FREE_MED_LIMIT && !unlocks.extraMeds && !force){
+    requestUnlock("extraMeds","Unlimited medicines"); return;
   }
+  let times=[];
+  [$("mTime1").value,$("mTime2").value,$("mTime3").value].forEach(t=>{if(t&&!times.includes(t))times.push(t)});
+  if(!times.length){toast("Pick at least one dose time.");return}
   const data={
-    name, area:$("cArea").value.trim(), phone:$("cPhone").value.trim().replace(/\D/g,""),
-    am:+$("cAm").value||0, pm:+$("cPm").value||0, type:$("cType").value, rate:$("cRate").value.trim()
+    name,strength:$("mStrength").value.trim(),dose:$("mDose").value.trim()||"1 tablet",
+    freq:$("mFreq").value,weekday:+$("mWeekday").value,times,
+    tablets:+$("mTablets").value||0,strip:+$("mStrip").value||30,perDose:1,
+    note:$("mNote").value.trim()
   };
   if(editingId){
-    const c=customers.find(x=>x.id===editingId); Object.assign(c,data); toast("✅ "+name+" updated");
+    Object.assign(meds.find(x=>x.id===editingId),data); toast("✅ "+name+" updated — schedule recalculated");
   }else{
-    customers.push({id:uid(),...data,active:true}); toast("✅ "+name+" added to your round");
+    meds.push({id:uid(),...data,active:true,start:localYMD(new Date())});
+    toast("✅ "+name+" added — refill date calculated");
   }
-  persist(); cancelEdit(true); renderCustomers(); renderToday(); renderStats();
+  persist(); cancelMedEdit(true); renderMeds(); renderToday(); renderStats();
 }
-function startEdit(cid){
-  const c=customers.find(x=>x.id===cid); if(!c) return;
-  editingId=cid;
-  $("cName").value=c.name||"";$("cArea").value=c.area||"";$("cPhone").value=c.phone||"";
-  $("cAm").value=c.am||"";$("cPm").value=c.pm||"";$("cType").value=c.type||"cow";$("cRate").value=c.rate||"";
-  $("custFormTitle").innerHTML='✏️ Edit customer <small>• திருத்து</small>';
-  $("custSubmitBtn").textContent="💾 Save changes";
-  $("custCancelBtn").style.display="block";
-  window.scrollTo({top:0,behavior:"smooth"}); $("cName").focus();
+function startEditMed(id){
+  const m=meds.find(x=>x.id===id); if(!m) return;
+  editingId=id;
+  $("mName").value=m.name||"";$("mStrength").value=m.strength||"";$("mDose").value=m.dose||"";
+  $("mFreq").value=m.freq;$("mWeekday").value=String(m.weekday??1);
+  $("mTime1").value=m.times[0]||"";$("mTime2").value=m.times[1]||"";$("mTime3").value=m.times[2]||"";
+  $("mTablets").value=m.tablets;$("mStrip").value=m.strip;$("mNote").value=m.note||"";
+  $("medFormTitle").innerHTML='✏️ Edit medicine <small>• திருத்து</small>';
+  $("medSubmitBtn").textContent="💾 Save changes";
+  $("medCancelBtn").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function cancelEdit(silent){
+function cancelMedEdit(silent){
   editingId=null;
-  ["cName","cArea","cPhone","cAm","cPm","cRate"].forEach(id=>$(id).value="");
-  $("custFormTitle").innerHTML='➕ Add customer <small>• வாடிக்கையாளர் சேர்</small>';
-  const b=$("custSubmitBtn"); b.innerHTML=unlocks.extraCustomers?"➕ Add customer":'➕ Add customer <span class="locktag">🔒 after 8 free</span>';
-  $("custCancelBtn").style.display="none";
+  ["mName","mStrength","mTablets","mNote"].forEach(i=>$(i).value="");
+  $("mDose").value="1 tablet";$("mTime1").value="08:00";$("mTime2").value="";$("mTime3").value="";
+  $("medFormTitle").innerHTML='➕ Add medicine <small>• மருந்து சேர்</small>';
+  $("medSubmitBtn").innerHTML=editingId?"💾 Save changes":(unlocks.extraMeds?"➕ Add medicine":'➕ Add medicine <span class="locktag">🔒 after 3 free</span>');
+  $("medCancelBtn").style.display="none";
   if(!silent) toast("Edit cancelled");
 }
-function toggleActive(cid){const c=customers.find(x=>x.id===cid); c.active=!c.active; persist(); renderCustomers(); renderToday(); renderStats(); toast(c.name+(c.active?" resumed":" paused"))}
-function deleteCustomer(cid){
-  const c=customers.find(x=>x.id===cid);
-  if(!confirm("Delete "+c.name+"?\nTheir delivery history will also be removed.")) return;
-  customers=customers.filter(x=>x.id!==cid);
-  Object.keys(deliveries).forEach(k=>{if(k.includes("|"+cid+"|")) delete deliveries[k]});
-  persist(); renderCustomers(); renderToday(); renderStats(); toast("Deleted "+c.name);
+function boughtRefill(id){
+  const m=meds.find(x=>x.id===id); m.tablets=(+m.strip||30); persist(); renderMeds(); renderStats();
+  toast("✓ "+m.name+" refilled — "+m.tablets+" tablets. Next run-out: "+refillInfo(m).runout);
 }
-function renderCustomers(){
-  const locked=!unlocks.extraCustomers;
-  $("custCountText").textContent="• "+customers.length+" saved"+(locked?` (${Math.max(0,FREE_CUSTOMER_LIMIT-customers.length)} free slots left)`:" (unlimited unlocked ⭐)");
-  $("custSubmitBtn").innerHTML=editingId?"💾 Save changes":(locked?'➕ Add customer <span class="locktag">🔒 after 8 free</span>':"➕ Add customer");
-  $("custList").innerHTML=customers.length?customers.map(c=>`
-    <div class="crow" style="${c.active?"":"opacity:.55"}">
-      <div>
-        <b>${esc(c.name)}</b> ${c.active?"":'<span class="locktag">PAUSED</span>'}
-        <small>${esc(c.area||"—")} ${c.phone?"· 📱 "+esc(c.phone):""}<br>
-        ${c.type==="buffalo"?"🐃 Buffalo":"🐄 Cow"} · 🌅 ${c.am||0} L · 🌇 ${c.pm||0} L · ₹${defaultRate(c)}/L</small>
-        <div class="rowbtns">
-          <button class="smallbtn" onclick="startEdit('${c.id}')">✏️ Edit</button>
-          <button class="smallbtn" onclick="toggleActive('${c.id}')">${c.active?"⏸ Pause":"▶ Resume"}</button>
-          <button class="smallbtn red" onclick="deleteCustomer('${c.id}')">Delete</button>
-        </div>
-      </div>
-      <div class="avatar">${esc((c.name||"?")[0].toUpperCase())}</div>
-    </div>`).join(""):`<p style="color:var(--muted)">No customers yet — add your first house above. 🐄</p>`;
+function toggleMedActive(id){const m=meds.find(x=>x.id===id);m.active=!m.active;persist();renderMeds();renderToday();renderStats()}
+function deleteMed(id){
+  const m=meds.find(x=>x.id===id);
+  if(!confirm("Stop "+m.name+"? Its dose history will be removed.")) return;
+  meds=meds.filter(x=>x.id!==id);
+  Object.keys(logs).forEach(k=>{if(k.includes("|"+id+"|")) delete logs[k]});
+  persist(); renderMeds(); renderToday(); renderStats(); toast(m.name+" removed");
 }
-
-/* ---------- MONTH BILL ---------- */
-function monthAmount(c,month){
-  let am=0,pm=0; const days=new Set();
-  Object.entries(deliveries).forEach(([k,v])=>{
-    if(!k.startsWith(month+"|"+c.id+"|")) return;
-    if(k.endsWith("|AM")) am+=+v; else pm+=+v;
-    days.add(k.slice(0,10));
-  });
-  const total=am+pm, rate=defaultRate(c);
-  return {am,pm,total,days:days.size,rate,amount:total*rate};
-}
-function currentMonthVal(){return $("mMonth").value||localYMD(new Date()).slice(0,7)}
-function sendWhatsAppBill(cid){
-  if(!unlocks.whatsapp){requestUnlock("whatsapp","WhatsApp month bill"); pending.payload=cid; return}
-  doSendWhatsApp(cid);
-}
-function doSendWhatsApp(cid){
-  const c=customers.find(x=>x.id===cid); if(!c) return;
-  const month=currentMonthVal(), a=monthAmount(c,month);
-  const isPaid=paid[month+"|"+cid];
-  const msg=`🙏 Vanakkam ${c.name}! ${month} milk bill\n`+
-    `From: ${settings.name||"Your paalkaran"}\n`+
-    `🌅 Morning: ${fmtL(a.am)} | 🌇 Evening: ${fmtL(a.pm)}\n`+
-    `Total: ${fmtL(a.total)} × ₹${a.rate}/L\n`+
-    `*Amount: ${inr(a.amount)}* ${isPaid?"(Paid ✓)":""}\n`+
-    `Nandri! 🐄🥛`;
-  const to=(c.phone||"").replace(/\D/g,"").slice(-10);
-  const url=to&&to.length===10?`https://wa.me/91${to}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;
-  if(!to) toast("No phone number for "+c.name+" — opening WhatsApp to pick a contact.");
-  window.open(url,"_blank");
-}
-function togglePaid(cid){
-  const k=currentMonthVal()+"|"+cid;
-  paid[k]=!paid[k]; if(!paid[k]) delete paid[k];
-  persist(); renderMonth(); renderStats();
-}
-function renderMonth(){
-  const month=currentMonthVal();
-  let tL=0,tAmt=0,pAmt=0;
-  const waLocked=!unlocks.whatsapp;
-  $("monthList").innerHTML=customers.length?customers.map(c=>{
-    const a=monthAmount(c,month), isPaid=!!paid[month+"|"+c.id];
-    tL+=a.total; tAmt+=a.amount; if(!isPaid) pAmt+=a.amount;
-    return `<div class="mcard">
-      <div class="mgrid">
-        <div><b>${esc(c.name)}</b><small>${esc(c.area||"")} · ${a.days} days · 🌅 ${fmtL(a.am)} + 🌇 ${fmtL(a.pm)} = <b>${fmtL(a.total)}</b> × ₹${a.rate}</small></div>
-        <div class="amtbig">${inr(a.amount)}<small>${isPaid?"PAID ✓":"to collect"}</small></div>
-      </div>
+function renderMeds(){
+  const locked=!unlocks.extraMeds;
+  $("medCountText").textContent="• "+meds.length+" saved"+(locked?` (${Math.max(0,FREE_MED_LIMIT-meds.length)} free slots left)`:" (unlimited unlocked ⭐)");
+  if(!editingId) $("medSubmitBtn").innerHTML=locked?'➕ Add medicine <span class="locktag">🔒 after 3 free</span>':"➕ Add medicine";
+  $("medList").innerHTML=meds.length?meds.map(m=>{
+    const r=refillInfo(m);
+    return `<div class="mcard" style="${m.active?"":"opacity:.55"}">
+      <b>${esc(m.name)} ${esc(m.strength||"")}</b> ${m.active?"":'<span class="locktag">STOPPED</span>'}
+      <small>${esc(m.dose||"")} · ${m.freq==="weekly"?"Weekly":m.freq==="alternate"?"Alternate days":"Daily"} · ⏰ ${m.times.map(fmtTime).join(", ")} ${m.note?"· "+esc(m.note):""}</small>
+      <div class="refillbar"><i class="${r.level==="crit"?"crit":r.level==="soon"?"low":""}" style="width:${r.pct}%"></i></div>
+      <small>💊 ${m.tablets} tablets left of ${m.strip||"—"} · <b style="color:inherit">${esc(r.label)}</b></small>
       <div class="rowbtns">
-        <button class="paidpill ${isPaid?"paid":""}" onclick="togglePaid('${c.id}')">${isPaid?"✓ Paid":"○ Mark paid"}</button>
-        <button class="smallbtn wa" onclick="sendWhatsAppBill('${c.id}')">💬 ${waLocked?"WhatsApp bill 🔒":"Send bill"}</button>
+        <button class="smallbtn" onclick="boughtRefill('${m.id}')">✓ Bought refill</button>
+        <button class="smallbtn" onclick="startEditMed('${m.id}')">✏️ Edit</button>
+        <button class="smallbtn" onclick="toggleMedActive('${m.id}')">${m.active?"⏸ Stop":"▶ Resume"}</button>
+        <button class="smallbtn red" onclick="deleteMed('${m.id}')">Delete</button>
       </div>
     </div>`;
-  }).join(""):`<div class="card"><p style="color:var(--muted);margin:0">Add customers first — then their month bill appears here automatically.</p></div>`;
-  $("mTotalLitres").textContent=fmtL(tL);
-  $("mTotalAmt").textContent=inr(tAmt);
-  $("mPendingAmt").textContent=inr(pAmt);
-  $("exportBtn").innerHTML=unlocks.export?"📄 Export report":"📄 Export report 🔒";
+  }).join(""):`<p style="color:var(--muted)">No medicines yet — add Amma/Appa's first medicine above 💊</p>`;
 }
-function exportReport(){
-  if(!unlocks.export){requestUnlock("export","Export month report"); return}
+
+/* ---------- VITALS ---------- */
+function addVital(){
+  const e={date:$("vDate").value||localYMD(new Date()),
+    sys:+$("vSys").value||null,dia:+$("vDia").value||null,sugar:+$("vSugar").value||null,weight:+$("vWeight").value||null};
+  if(!e.sys&&!e.sugar&&!e.weight){toast("Enter at least one reading (BP / sugar / weight).");return}
+  vitals.push(e); vitals.sort((a,b)=>a.date.localeCompare(b.date)); persist();
+  ["vSys","vDia","vSugar","vWeight"].forEach(i=>$(i).value="");
+  renderVitals(); toast("❤️ Reading saved");
+}
+function deleteVital(idx){vitals.splice(idx,1);persist();renderVitals()}
+function avgOf(arr){const v=arr.filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}
+function renderVitals(){
+  const last=vitals.slice(-14);
+  // SVG chart: sugar (teal, scale 250) + systolic (amber, scale 180)
+  if(last.length>=2){
+    const W=320,H=130,P=14;
+    const pts=(get,max)=>last.map((v,i)=>{
+      const val=get(v); if(val==null) return null;
+      return [P+i*(W-2*P)/(last.length-1), H-10-(val/max)*(H-25)];
+    }).filter(Boolean);
+    const line=p=>p.map((pt,i)=>(i?"L":"M")+pt[0].toFixed(1)+" "+pt[1].toFixed(1)).join(" ");
+    const dots=p=>p.map(pt=>`<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="3.2" fill="#fff" stroke-width="2"/>`).join("");
+    const sg=pts(v=>v.sugar,250), sy=pts(v=>v.sys,180);
+    $("vitalChartWrap").innerHTML=`
+      <div class="legend"><span><i style="background:#0f766e"></i>Sugar (mg/dL)</span><span><i style="background:#f59e0b"></i>BP systolic (top)</span></div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;background:#f8faf9;border:1px solid var(--line);border-radius:12px">
+        ${[0.25,0.5,0.75,1].map(f=>`<line x1="${P}" x2="${W-P}" y1="${H-10-f*(H-25)}" y2="${H-10-f*(H-25)}" stroke="#e5e7eb"/>`).join("")}
+        ${sg.length>1?`<path d="${line(sg)}" fill="none" stroke="#0f766e" stroke-width="2.5"/>`:''}
+        ${sg.map(pt=>`<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="3.2" fill="#0f766e"/>`).join("")}
+        ${sy.length>1?`<path d="${line(sy)}" fill="none" stroke="#f59e0b" stroke-width="2.5"/>`:''}
+        ${sy.map(pt=>`<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="3.2" fill="#f59e0b"/>`).join("")}
+      </svg>`;
+    const last7=vitals.slice(-7);
+    $("vitalMeta").textContent=`Last ${last7.length} readings avg — Sugar: ${avgOf(last7.map(v=>v.sugar))??"—"} mg/dL · BP: ${avgOf(last7.map(v=>v.sys))??"—"}/${avgOf(last7.map(v=>v.dia))??"—"} · Weight: ${[...vitals].reverse().find(v=>v.weight)?.weight??"—"} kg`;
+  }else{
+    $("vitalChartWrap").innerHTML=`<p class="hint">Add 2+ readings to see the trend chart 📈</p>`;
+    $("vitalMeta").textContent="";
+  }
+  $("vitalList").innerHTML=vitals.length?[...vitals].reverse().slice(0,10).map(v=>{
+    const idx=vitals.indexOf(v);
+    return `<div class="vrow"><div><b>${esc(v.date)}</b><small>BP ${v.sys??"—"}/${v.dia??"—"} · Sugar ${v.sugar??"—"}${v.weight?" · "+v.weight+" kg":""}</small></div>
+      <button class="smallbtn red" onclick="deleteVital(${idx})">Delete</button></div>`;
+  }).join(""):`<p style="color:var(--muted)">No readings yet. Add the latest BP/sugar above.</p>`;
+}
+
+/* ---------- SUMMARY / EXPORT / DIGEST ---------- */
+function summaryHTML(forPrint){
+  const a=adherence(30), last7=vitals.slice(-7);
+  const rows=meds.filter(m=>m.active).map(m=>{
+    const r=refillInfo(m);
+    return `<tr><td><b>${esc(m.name)}</b> ${esc(m.strength||"")}</td><td>${esc(m.dose||"")}</td><td>${m.times.map(fmtTime).join(", ")}<br><small>${esc(m.note||"")}</small></td><td>${m.freq}</td><td>${esc(r.label)}</td></tr>`;
+  }).join("");
+  return `<p><b>Patient:</b> ${esc(settings.parent)} · <b>Conditions:</b> ${esc(settings.cond||"—")} · <b>Allergies ⚠️:</b> ${esc(settings.allergy||"None stated")}</p>
+    <p><b>30-day adherence:</b> ${a.pct}% (${a.taken}/${a.exp} doses) · <b>Avg BP (last ${last7.length}):</b> ${avgOf(last7.map(v=>v.sys))??"—"}/${avgOf(last7.map(v=>v.dia))??"—"} · <b>Avg sugar:</b> ${avgOf(last7.map(v=>v.sugar))??"—"} mg/dL</p>
+    <table class="sum"><thead><tr><th>Medicine</th><th>Dose</th><th>Timings</th><th>Frequency</th><th>Refill status</th></tr></thead><tbody>${rows}</tbody></table>
+    ${forPrint?"":'<p class="hint" style="margin-top:10px">Preview above. Export prints a clean doctor-ready copy 👨‍⚕️</p>'}`;
+}
+function renderSummary(){
+  const a=adherence(30), last7=vitals.slice(-7);
+  $("sumAdh").textContent=a.pct+"%";
+  $("sumDoses").textContent=a.taken+" / "+a.exp;
+  const bpS=avgOf(last7.map(v=>v.sys)), bpD=avgOf(last7.map(v=>v.dia));
+  $("sumBP").textContent=bpS?bpS+"/"+bpD:"—";
+  const sg=avgOf(last7.map(v=>v.sugar));
+  $("sumSugar").textContent=sg?sg+" mg/dL":"—";
+  $("sumPreview").innerHTML=summaryHTML(false);
+  $("exportBtn").innerHTML=unlocks.doctorPdf?"📄 Export / Print":"📄 Export / Print 🔒";
+  $("digestBtn").innerHTML=unlocks.familyDigest?"💬 Family WhatsApp":"💬 Family WhatsApp 🔒";
+}
+function exportSummary(){
+  if(!unlocks.doctorPdf){requestUnlock("doctorPdf","Doctor summary export"); return}
   doExport();
 }
 function doExport(){
-  const month=currentMonthVal();
-  let rows="",tAmt=0;
-  customers.forEach((c,i)=>{
-    const a=monthAmount(c,month); tAmt+=a.amount;
-    rows+=`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${esc(c.area||"")}</td><td class="num">${fmtL(a.am)}</td><td class="num">${fmtL(a.pm)}</td><td class="num"><b>${fmtL(a.total)}</b></td><td>${a.rate}</td><td class="num"><b>${inr(a.amount)}</b></td><td>${paid[month+"|"+c.id]?"Paid":"Pending"}</td></tr>`;
-  });
-  $("printArea").innerHTML=`<h2>${esc(settings.name||"PaalBook")} — Milk Month Report</h2><p>Month: ${month} · Generated: ${localYMD(new Date())}</p>
-    <table><thead><tr><th>#</th><th>Customer</th><th>Area</th><th>AM (L)</th><th>PM (L)</th><th>Total (L)</th><th>Rate ₹</th><th>Amount</th><th>Status</th></tr></thead>
-    <tbody>${rows}</tbody></table><h3 style="text-align:right">Total to collect: ${inr(tAmt)}</h3><p>Nandri! 🐄🥛</p>`;
+  $("printArea").innerHTML=`<h2>Doctor Summary — ${esc(settings.parent)}</h2><p>Generated ${localYMD(new Date())} · via Marundhu Thunai 💊</p>`+summaryHTML(true)+`<p>Family caregiver: ${esc(settings.child||"")} · Please verify against current prescription.</p>`;
   window.print();
 }
+function sendFamilyDigest(){
+  if(!unlocks.familyDigest){requestUnlock("familyDigest","Family WhatsApp digest"); return}
+  doDigest();
+}
+function doDigest(){
+  const today=localYMD(new Date()), doses=dosesOn(today);
+  const taken=doses.filter(d=>logs[d.key]);
+  const missed=doses.filter(d=>!logs[d.key]&&doseStatus(d,today).k!=="up"&&doseStatus(d,today).k!=="due");
+  const refills=meds.filter(m=>m.active&&refillInfo(m).level!=="ok");
+  const a=adherence(30);
+  const msg=`💊 *Medicine update — ${settings.parent}* (${today})\n`+
+    `Taken today: ${taken.length}/${doses.length} doses\n`+
+    (missed.length?`⚠️ Not taken yet: ${missed.map(d=>d.med.name+" ("+fmtTime(d.time)+")").join(", ")} — please call and confirm!\n`:"✅ Nothing overdue right now.\n")+
+    (refills.length?`🛒 Refill soon: ${refills.map(m=>m.name+" — "+refillInfo(m).label).join("; ")}\n`:"")+
+    `30-day adherence: ${a.pct}%`;
+  const to=(settings.famPhone||"").replace(/\D/g,"").slice(-10);
+  const url=to.length===10?`https://wa.me/91${to}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  if(!to) toast("Add a family WhatsApp number in the Today tab — opening WhatsApp picker.");
+  window.open(url,"_blank");
+}
 
-/* ---------- 30-SEC UNSKIPPABLE AD (demo player) ---------- */
+/* ---------- 30-SEC AD (demo player, AdMob in production) ---------- */
 const AD_SLIDES=[
   {m:"☕ Fresh filter coffee near you",s:"Demo advertiser slot — real AdMob ad appears here in production."},
   {m:"🛵 Two-wheeler service @ ₹499",s:"Demo advertiser slot — local businesses can advertise to your users."},
   {m:"📱 New phone offers inside!",s:"Demo advertiser slot — your reward unlocks when the timer ends."},
-  {m:"🍚 Hot lunch delivery — order now",s:"Demo advertiser slot — thank you for supporting a free app!"},
+  {m:"🍚 Hot lunch delivery — order now",s:"Demo advertiser slot — thank you for supporting a free family app!"},
 ];
-const FEATURE_LABELS={extraCustomers:"Unlimited customers",whatsapp:"WhatsApp month bills",export:"Export month report"};
+const FEATURE_LABELS={extraMeds:"Unlimited medicines",doctorPdf:"Doctor summary export",familyDigest:"Family WhatsApp digest"};
 function requestUnlock(feature){
   pending={feature};
   $("adUnlockLabel").textContent="Unlock: "+(FEATURE_LABELS[feature]||"feature");
@@ -558,21 +687,19 @@ function requestUnlock(feature){
 }
 function startAd(){
   clearInterval(adTimer);
-  let left=AD_SECONDS, slide=0;
-  const total=AD_SECONDS;
+  let left=AD_SECONDS, slide=0; const total=AD_SECONDS;
   $("adClaimBtn").disabled=true; $("adClaimBtn").style.opacity=.45;
   $("adClaimBtn").textContent="🎁 Wait for reward…";
   $("adModeNote").textContent=total+"-second unskippable";
-  const showSlide=()=>{$("adMain").textContent=AD_SLIDES[slide%AD_SLIDES.length].m;$("adSub").textContent=AD_SLIDES[slide%AD_SLIDES.length].s};
-  showSlide();
+  const show=()=>{$("adMain").textContent=AD_SLIDES[slide%AD_SLIDES.length].m;$("adSub").textContent=AD_SLIDES[slide%AD_SLIDES.length].s};
+  show();
   const tick=()=>{
     $("adCountdown").textContent="0:"+String(left).padStart(2,"0");
     $("adProgress").style.width=((total-left)/total*100)+"%";
     $("adStatus").innerHTML=left>0?`⏳ Unskippable — reward in <b>${left}s</b>…`:"🎉 Reward earned!";
-    if(left%6===0 && left>0 && left<total){slide++; showSlide()}
+    if(left>0&&left<total&&left%6===0){slide++;show()}
     if(left<=0){
-      clearInterval(adTimer);
-      $("adProgress").style.width="100%";
+      clearInterval(adTimer); $("adProgress").style.width="100%";
       const b=$("adClaimBtn"); b.disabled=false; b.style.opacity=1;
       b.textContent="🎁 Reward earned — Unlock "+(pending?(FEATURE_LABELS[pending.feature]||"feature"):"")+" ✓";
       return;
@@ -584,14 +711,13 @@ function startAd(){
 function claimReward(){
   if(!pending) return;
   unlocks[pending.feature]=true; persist();
-  const f=pending.feature, payload=pending.payload;
+  const f=pending.feature; pending=null;
   $("adModal").classList.remove("show"); clearInterval(adTimer);
   toast("⭐ Unlocked: "+(FEATURE_LABELS[f]||f)+" — thank you for watching!");
-  pending=null;
-  renderCustomers(); renderMonth(); renderStats();
-  if(f==="extraCustomers") submitCustomer(true);
-  else if(f==="whatsapp" && payload) doSendWhatsApp(payload);
-  else if(f==="export") doExport();
+  renderMeds(); renderSummary();
+  if(f==="extraMeds") submitMedicine(true);
+  else if(f==="doctorPdf") doExport();
+  else if(f==="familyDigest") doDigest();
 }
 
 /* ---------- DONATE ---------- */
@@ -599,49 +725,36 @@ function setDonateAmt(amt,btn){
   donateAmt=amt;
   document.querySelectorAll("#donateChips .chip").forEach(ch=>ch.classList.remove("on"));
   if(btn) btn.classList.add("on");
-  $("donatePayAmt").textContent="₹"+amt;
-  updateDonateLink();
+  $("donatePayAmt").textContent="₹"+amt; updateDonateLink();
 }
 function updateDonateLink(){
-  const upi=$("donateUpi").value.trim()||"paalbook@okaxis";
-  $("donatePayLink").href=`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent("PaalBook Support")}&am=${donateAmt}&cu=INR&tn=${encodeURIComponent("Support PaalBook - free milk book app")}`;
+  const upi=$("donateUpi").value.trim()||"marundhuthunai@okaxis";
+  $("donatePayLink").href=`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent("Marundhu Thunai Support")}&am=${donateAmt}&cu=INR&tn=${encodeURIComponent("Support Marundhu Thunai - free medicine app for families")}`;
 }
-function openDonate(){updateDonateLink(); $("donateModal").classList.add("show")}
+function openDonate(){updateDonateLink();$("donateModal").classList.add("show")}
 function closeModal(id){$(id).classList.remove("show")}
-function copyDonateUPI(){
-  const v=$("donateUpi").value;
-  if(navigator.clipboard) navigator.clipboard.writeText(v);
-  toast("UPI ID copied: "+v);
-}
+function copyDonateUPI(){const v=$("donateUpi").value; if(navigator.clipboard)navigator.clipboard.writeText(v); toast("UPI ID copied: "+v)}
 function donated(){
   const name=$("donorName").value.trim()||"A kind supporter";
   donors.unshift({name,amt:donateAmt,date:localYMD(new Date())});
   persist(); renderDonors(); closeModal("donateModal");
-  toast("❤️ Nandri thambi! "+name+" donated ₹"+donateAmt+" — PaalBook stays free because of supporters like you.");
+  toast("❤️ Nandri! "+name+" donated ₹"+donateAmt+" — keeps medicine tracking free for families.");
 }
 function renderDonors(){
   $("donorWallWrap").innerHTML=donors.length
-    ?`<p class="hint" style="margin:12px 0 0;color:#6b4e12"><b>🙏 Supporter wall</b></p><div class="donorwall">${donors.slice(0,12).map(d=>`<span>${esc(d.name)} · ₹${d.amt}</span>`).join("")}</div>`
-    :"";
+    ?`<p class="hint" style="margin:12px 0 0;color:#6b4e12"><b>🙏 Supporter wall</b></p><div class="donorwall">${donors.slice(0,12).map(d=>`<span>${esc(d.name)} · ₹${d.amt}</span>`).join("")}</div>`:"";
 }
-
-/* ---------- settings ---------- */
-function saveSettings(){
-  settings.name=$("setName").value.trim();
-  settings.cowRate=+($("setCow").value)||settings.cowRate;
-  settings.buffaloRate=+($("setBuff").value)||settings.buffaloRate;
-  persist(); renderToday(); renderCustomers(); renderMonth(); renderStats();
-}
-function resetDemo(){[K.cust,K.del,K.set,K.unl,K.paid,K.don].forEach(k=>localStorage.removeItem(k)); location.reload()}
+function resetDemo(){Object.values(K).forEach(k=>localStorage.removeItem(k));location.reload()}
 
 /* ---------- init ---------- */
 loadAll();
-$("setName").value=settings.name||""; $("setCow").value=settings.cowRate; $("setBuff").value=settings.buffaloRate;
-$("todayDate").value=localYMD(new Date());
-$("todayDate").max=localYMD(new Date());
-$("mMonth").value=localYMD(new Date()).slice(0,7);
-["setName","setCow","setBuff"].forEach(id=>$(id).addEventListener("input",saveSettings));
-renderToday(); renderCustomers(); renderMonth(); renderDonors(); cancelEdit(true);
+$("setParent").value=settings.parent||"";$("setChild").value=settings.child||"";
+$("setFamPhone").value=settings.famPhone||"";$("setCond").value=settings.cond||"";$("setAllergy").value=settings.allergy||"";
+["setParent","setChild","setFamPhone","setCond","setAllergy"].forEach(id=>$(id).addEventListener("input",saveFamilySettings));
+$("todayDate").value=localYMD(new Date()); $("todayDate").max=localYMD(new Date());
+$("vDate").value=localYMD(new Date());
+buildMarkerOptions();
+renderToday(); renderMeds(); renderVitals(); renderSummary(); renderDonors(); renderStats(); cancelMedEdit(true);
 </script>
 </body>
 </html>
