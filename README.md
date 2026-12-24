@@ -1,31 +1,35 @@
 # RANDOM
 
-## 🧾 BillBanao — GST Bill Maker for Indian Shops (money-making MVP)
+## 🐄 PaalBook — niche app for doorstep milkmen (Tamil Nadu)
 
-An ethical, solo-dev-friendly app idea, **built and runnable**:
+**Pivot note:** v1 was a GST bill maker for shops (`billbanao.html`, archived).
+Feedback won: Vyapar/Khatabook already own that market for free — so we picked a
+niche where the product exists (paper notebook) but is **not good enough**:
+the daily milk-delivery round.
 
-- Shop profile (name, phone, GSTIN, address) saved on-device
-- Items with rate × qty − discount % + GST % (0/5/12/18/28), auto totals
-- Live professional invoice: CGST/SGST split with GSTIN, amount-in-words (en-IN)
-- Print / save-as-PDF, **WhatsApp sharing**, saved-bill history (localStorage)
-- Monetization built in: Free = 10 bills/month + ad slot · **Pro = ₹199/mo**
-  (₹1,499/yr) with UPI/Razorpay-ready paywall flow
+### What it does
+- **Today:** AM/PM rounds, per-house litres stepper, mark-delivered ✓, progress
+- **Customers:** add/edit/pause, street + WhatsApp no., default AM/PM litres,
+  🐄 cow / 🐃 buffalo rates (per-customer override)
+- **Month Bill:** litres × rate per house, Paid toggle, pending total,
+  WhatsApp month bill, printable month report
+- Data persists on-device (`localStorage`, `paalbook_*` keys); seeded demo data
+  (7 customers, ~2 weeks of deliveries) on first load
 
-**Money math:** 50 paying shops × ₹199 = ₹9,950/mo · 500 shops ≈ ₹1 lakh/mo.
+### Monetization (no subscription)
+1. **Donation button** — optional ₹10/20/50/100 via UPI (demo ID `paalbook@okaxis`,
+   replace with your real UPI). Unlocks nothing; pure support + supporter wall.
+2. **Feature unlock = 30-sec unskippable rewarded ad** (demo player built in;
+   swap for AdMob Rewarded in production). Locked: >8 customers, WhatsApp bills,
+   export report. Core daily marking is free forever. Test faster with `?demo=1`.
 
 ### Run it
 ```bash
 python3 -m http.server 8000
-# open http://localhost:8000  (or use the live preview)
+# http://localhost:8000        → real 30-sec ad demo
+# http://localhost:8000/?demo=1 → 5-sec test mode
 ```
-Single file, no build step, no dependencies. State persists in `localStorage`
-(`billbanao_*` keys). "Reset demo data" in the footer clears it.
+Single file, no dependencies. "Reset demo data" in the footer clears storage.
 
-### Read first
-**[MONEY-IDEA.md](MONEY-IDEA.md)** — full breakdown: the ethical pick, other
-ranked ideas, the unethical traps to avoid (and why they lose money), a
-30-day plan to first ₹10k, and the production checklist (Razorpay webhook
-verification, accounts, privacy policy) before charging real money.
-
-> ⚠️ The "I've paid — activate Pro" button and QR are **demo placeholders**.
-> In production, unlock Pro only after server-side payment verification.
+📖 **[MONEY-IDEA.md](MONEY-IDEA.md)** — why the pivot, niche analysis, money math,
+ethical guardrails, and production checklist (AdMob, phone login, privacy policy).

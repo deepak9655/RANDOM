@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BillBanao — GST Bill Maker for Indian Shops</title>
+<meta name="description" content="Free GST bill / invoice maker for small Indian shops. Print, PDF & WhatsApp bills in seconds. Pro ₹199/month.">
+<style>
+  :root{
+    --green:#0f766e; --green-dark:#0b5953; --amber:#f59e0b; --ink:#12211f; --muted:#6b7c79;
+    --bg:#eef4f2; --card:#ffffff; --line:#e2eae7; --red:#dc2626; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:var(--green)}
+  header.top{background:linear-gradient(135deg,#073b36,#0f766e 55%,#14b8a6);color:#fff;padding:22px 18px 28px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .logo{font-size:30px;font-weight:900;letter-spacing:-.5px}
+  .logo span{color:#fbbf24}
+  .tag{opacity:.92;margin-top:4px;font-size:15px;max-width:560px;line-height:1.45}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-top:10px}
+  .pill.pro{background:#f59e0b;color:#1c1203;border-color:#f59e0b}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 14px;min-width:140px}
+  .stat b{font-size:20px;display:block}
+  .stat small{opacity:.85}
+  main{padding:22px 0 10px}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:0 6px 24px rgba(15,118,110,.06)}
+  .card h2{margin:0 0 4px;font-size:17px}
+  .card p.hint{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
+  label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:5px}
+  input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fbfdfc;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid #99e5db;border-color:var(--green)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:560px){.row3{grid-template-columns:1fr 1fr}}
+  .field{margin-bottom:12px}
+  /* item editor */
+  .itemhead,.itemrow{display:grid;grid-template-columns:1.7fr .8fr .6fr .85fr .9fr 34px;gap:8px;align-items:center}
+  .itemhead{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+  .itemrow{margin-bottom:8px}
+  .itemrow input,.itemrow select{padding:9px 8px;font-size:14px}
+  .amt{font-weight:700;font-size:14px;text-align:right;padding-right:4px}
+  .del{width:32px;height:36px;border:none;border-radius:9px;background:#fee2e2;color:var(--red);font-size:17px;cursor:pointer;font-weight:900}
+  @media(max-width:560px){.itemhead{display:none}.itemrow{grid-template-columns:1.5fr .8fr .7fr 32px}.itemrow .hide-m{display:none}}
+  .btn{border:none;cursor:pointer;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:800;font-family:inherit}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-green:hover{background:var(--green-dark)}
+  .btn-amber{background:var(--amber);color:#1c1203}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-wa{background:#22c55e;color:#fff}
+  .btn-block{width:100%}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media(max-width:520px){.actions{grid-template-columns:1fr}}
+  .totals-mini{font-size:14px;line-height:1.9}
+  .totals-mini div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line)}
+  .totals-mini .grand{font-size:18px;font-weight:900;border-bottom:none;color:var(--green-dark)}
+  /* invoice paper */
+  .paper{background:#fff;border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.13);padding:28px 26px;position:sticky;top:16px;border-top:8px solid var(--green)}
+  @media(max-width:900px){.paper{position:static}}
+  .inv-shop{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:14px}
+  .inv-shop h3{margin:0;font-size:24px}
+  .inv-shop p{margin:3px 0;color:#444;font-size:13px;line-height:1.5}
+  .inv-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:12px;flex-wrap:wrap}
+  .inv-meta b{display:block}
+  table.inv{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.inv th{background:#0f766e;color:#fff;text-align:left;padding:8px 8px}
+  table.inv th:last-child,table.inv td:last-child{text-align:right}
+  table.inv td{padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+  .inv-tot{margin-left:auto;width:240px;margin-top:12px;font-size:13.5px;line-height:1.8}
+  .inv-tot div{display:flex;justify-content:space-between}
+  .inv-tot .gt{font-weight:900;font-size:17px;border-top:2px solid var(--ink);margin-top:4px;padding-top:4px}
+  .words{font-size:12.5px;color:#333;background:#f8faf8;border:1px solid #e5e7eb;border-radius:8px;padding:9px 11px;margin-top:12px;line-height:1.55}
+  .inv-foot{display:flex;justify-content:space-between;margin-top:26px;font-size:12.5px;color:#444;gap:12px}
+  .sig{text-align:center}
+  .sig .line{border-top:1px solid #333;width:150px;margin-top:44px;padding-top:5px}
+  /* pricing + history */
+  .pricegrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.pricegrid{grid-template-columns:1fr}}
+  .plan{border:2px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+  .plan.featured{border-color:var(--green);position:relative;box-shadow:0 12px 32px rgba(15,118,110,.15)}
+  .plan .price{font-size:34px;font-weight:900}
+  .plan ul{line-height:1.9;font-size:14px;padding-left:18px}
+  .badge{position:absolute;top:-13px;right:16px;background:var(--amber);color:#1c1203;font-size:12px;font-weight:900;padding:4px 11px;border-radius:999px}
+  .hist-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:9px;background:#fbfdfc}
+  .hist-item small{color:var(--muted)}
+  .smallbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-weight:700;cursor:pointer;font-family:inherit}
+  .adslot{border:1.5px dashed #cbd5d1;border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:13px;background:#f8faf9;margin:14px 0}
+  .adslot b{color:var(--green-dark)}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 16px 40px;line-height:1.7}
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(7,30,27,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:24px;max-height:92vh;overflow:auto}
+  .modal h3{margin:0 0 8px;font-size:21px}
+  .modal p{line-height:1.6;color:#374151;font-size:14.5px}
+  .qrbox{width:150px;height:150px;margin:14px auto;border:3px solid var(--ink);border-radius:12px;display:grid;grid-template-columns:repeat(7,1fr);overflow:hidden}
+  .qrbox i{background:#fff}.qrbox i.b{background:#111}
+  .upirow{display:flex;gap:8px;align-items:center}
+  .upirow input{flex:1}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#12211f;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;transition:.3s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  /* print: only the invoice */
+  @media print{
+    body>*{display:none!important}
+    #printArea{display:block!important;position:static!important;box-shadow:none!important;border:none!important}
+  }
+  #printArea{display:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <div>
+        <div class="logo">Bill<span>Banao</span> 🧾</div>
+        <div class="tag">GST bill maker for small Indian shops — make a professional bill in 30 seconds, print it, PDF it, or send it on WhatsApp. No app install, no server, works on any phone.</div>
+        <div class="pill" id="planPill">🆓 FREE PLAN · <span id="planPillText">10 bills/month</span></div>
+      </div>
+      <button class="btn btn-amber" onclick="openPaywall()">⭐ Go Pro — ₹199/mo</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statBills">0</b><small>Bills saved (all time)</small></div>
+      <div class="stat"><b id="statSales">₹0</b><small>Total sales on saved bills</small></div>
+      <div class="stat"><b id="statQuota">10 left</b><small>Free bills left this month</small></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- LEFT: EDITOR -->
+    <div>
+      <section class="card">
+        <h2>🏪 Your shop</h2>
+        <p class="hint">Filled once — it appears on every bill automatically.</p>
+        <div class="field"><label>Shop / Business name</label><input id="shopName" placeholder="e.g. Sharma General Store"></div>
+        <div class="row2">
+          <div class="field"><label>Phone</label><input id="shopPhone" placeholder="98765 43210"></div>
+          <div class="field"><label>GSTIN (optional)</label><input id="shopGstin" placeholder="33ABCDE1234F1Z5" maxlength="15"></div>
+        </div>
+        <div class="field" style="margin-bottom:0"><label>Address</label><input id="shopAddr" placeholder="12, Main Road, Chennai — 600001"></div>
+      </section>
+
+      <section class="card">
+        <h2>👤 Customer</h2>
+        <p class="hint">Leave blank for a walk-in / cash counter bill.</p>
+        <div class="row2">
+          <div class="field"><label>Customer name</label><input id="custName" placeholder="Walk-in customer"></div>
+          <div class="field" style="margin-bottom:0"><label>Customer phone / WhatsApp</label><input id="custPhone" placeholder="98765 43210"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🛒 Items</h2>
+        <p class="hint">Rate × Qty − Discount + GST = amount. GST rate per item.</p>
+        <div class="itemhead"><span>Item</span><span>Rate ₹</span><span>Qty</span><span>Disc %</span><span>GST</span><span></span></div>
+        <div id="items"></div>
+        <button class="btn btn-ghost btn-block" onclick="addItem()">+ Add item</button>
+
+        <div class="row3" style="margin-top:16px">
+          <div class="field"><label>Bill date</label><input id="billDate" type="date"></div>
+          <div class="field"><label>Payment mode</label>
+            <select id="payMode"><option>Cash</option><option>UPI</option><option>Card</option><option>Credit (Udhaar)</option></select>
+          </div>
+          <div class="field"><label>Invoice No.</label><input id="invNo"></div>
+        </div>
+        <div class="field" style="margin-bottom:0"><label>Your UPI ID (shown on bill, optional)</label><input id="upiId" placeholder="yourname@okhdfcbank"></div>
+      </section>
+
+      <section class="card">
+        <h2>💰 Totals</h2>
+        <div class="totals-mini" id="totalsMini"></div>
+      </section>
+    </div>
+
+    <!-- RIGHT: PREVIEW -->
+    <div>
+      <div class="paper" id="paper">
+        <div class="inv-shop">
+          <h3 id="pShopName">Your Shop Name</h3>
+          <p id="pShopAddr"></p>
+          <p id="pShopMeta"></p>
+        </div>
+        <div class="inv-meta">
+          <div><small>INVOICE</small><b id="pInvNo">—</b></div>
+          <div><small>DATE</small><b id="pDate">—</b></div>
+          <div><small>BILLED TO</small><b id="pCust">Walk-in customer</b></div>
+          <div><small>PAYMENT</small><b id="pPay">Cash</b></div>
+        </div>
+        <table class="inv">
+          <thead><tr><th># Item</th><th>Rate</th><th>Qty</th><th>GST</th><th>Amount</th></tr></thead>
+          <tbody id="pRows"></tbody>
+        </table>
+        <div class="inv-tot" id="pTotals"></div>
+        <div class="words" id="pWords"></div>
+        <p id="pUpi" style="font-size:12.5px;color:#333;margin-top:10px"></p>
+        <div class="inv-foot">
+          <div>Thank you for your business! 🙏<br><small>Goods once sold will not be taken back.</small></div>
+          <div class="sig"><div class="line">Signature</div><small>For <span id="pSigShop">Your Shop</span></small></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-green" onclick="saveBill()">💾 Save bill</button>
+        <button class="btn btn-ghost" onclick="printBill()">🖨️ Print / PDF</button>
+        <button class="btn btn-wa" onclick="shareWhatsApp()">💬 Share on WhatsApp</button>
+        <button class="btn btn-ghost" onclick="newBill()">✨ New bill</button>
+      </div>
+
+      <div class="adslot" id="adSlot">
+        📢 <b>Ad space (Free plan)</b> — this slot earns via AdSense/AdMob in production.<br>
+        <button class="smallbtn" style="margin-top:8px" onclick="openPaywall()">Remove ads with Pro ⭐</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <section class="card" style="margin-top:6px">
+    <h2 style="font-size:22px">💸 Simple pricing — this is how the app makes money</h2>
+    <p class="hint">Free for trial. Shops that bill daily pay less than one tea-snack a day. Cancel anytime. Payments via UPI / Razorpay in production.</p>
+    <div class="pricegrid">
+      <div class="plan">
+        <h3>🆓 Free</h3>
+        <div class="price">₹0</div>
+        <ul>
+          <li>10 bills / month</li><li>Print, PDF &amp; WhatsApp share</li>
+          <li>GST calculation included</li><li>Ads shown</li>
+        </ul>
+        <button class="btn btn-ghost btn-block" onclick="toast('You are on the Free plan — 10 bills/month.')">Current plan</button>
+      </div>
+      <div class="plan featured">
+        <span class="badge">MOST POPULAR</span>
+        <h3>⭐ Pro — Shopkeeper</h3>
+        <div class="price">₹199<span style="font-size:15px;color:#6b7c79">/month</span></div>
+        <ul>
+          <li><b>Unlimited bills</b>, no ads</li><li>Bill history &amp; sales reports</li>
+          <li>Your logo + UPI QR on bills</li><li>₹1,499/year plan (2 months free)</li>
+        </ul>
+        <button class="btn btn-amber btn-block" onclick="openPaywall()">⭐ Upgrade to Pro</button>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:12px">Math: just <b>50 paying shops × ₹199 = ₹9,950/month</b> from one small town. 500 shops = ~₹1 lakh/month. That is the whole business model — no investors, no ads-in-your-face.</p>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="card">
+    <h2>📚 Saved bills</h2>
+    <p class="hint">Stored only on this device (localStorage demo). In production this becomes your cloud account.</p>
+    <div id="history"><p style="color:#6b7c79">No saved bills yet. Make one above and press “Save bill”.</p></div>
+  </section>
+</main>
+
+<footer>
+  BillBanao — built as a money-making MVP. See <b>MONEY-IDEA.md</b> in the repo for the full ethical-vs-unethical breakdown &amp; 30-day launch plan.<br>
+  <button class="smallbtn" onclick="resetDemo()" style="margin-top:8px">↺ Reset demo data</button>
+</footer>
+
+<!-- PAYWALL MODAL -->
+<div class="overlay" id="paywall">
+  <div class="modal">
+    <h3 id="pwTitle">⭐ BillBanao Pro</h3>
+    <p id="pwText">Unlimited bills, no ads, history &amp; reports — <b>₹199/month</b> or ₹1,499/year. Less than ₹7/day.</p>
+    <div class="qrbox" id="qrbox" aria-hidden="true"></div>
+    <p style="text-align:center;margin:0 0 10px"><small>Demo QR — replace with a real Razorpay/UPI QR in production.</small></p>
+    <label>Pay to this UPI ID</label>
+    <div class="upirow">
+      <input id="upiShow" value="billbanao@okaxis" readonly>
+      <button class="smallbtn" onclick="copyUPI()">Copy</button>
+    </div>
+    <a id="upiLink" href="#" onclick="return upiPay(event)" style="display:block;text-align:center;margin-top:14px" >
+      <button class="btn btn-green btn-block">📱 Pay ₹199 with UPI app</button>
+    </a>
+    <button class="btn btn-amber btn-block" style="margin-top:10px" onclick="activatePro()">✅ I’ve paid — activate Pro (demo)</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="closePaywall('paywall')">Maybe later</button>
+    <p style="font-size:12px;color:#6b7c79;text-align:center">Production: verify payment server-side via Razorpay webhook before unlocking Pro. Never unlock on the client alone.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="paper" id="printArea"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const KEY_BILLS="billbanao_bills_v1", KEY_SHOP="billbanao_shop_v1", KEY_PRO="billbanao_pro_v1", KEY_DRAFT="billbanao_draft_v1";
+
+/* ---------- number to words (Indian English, simple) ---------- */
+function numWords(n){
+  n=Math.round(n); if(n===0) return "Zero rupees only";
+  const ones=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+  const tens=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+  const two=x=>x<20?ones[x]:tens[Math.floor(x/10)]+(x%10?" "+ones[x%10]:"");
+  const three=x=>{const h=Math.floor(x/100),r=x%100;return (h?ones[h]+" Hundred"+(r?" ":""):"")+ (r?two(r):"")};
+  let out="", c=Math.floor(n/10000000); n%=10000000;
+  if(c) out+=three(c)+" Crore ";
+  c=Math.floor(n/100000); n%=100000; if(c) out+=two(c)+" Lakh ";
+  c=Math.floor(n/1000); n%=1000; if(c) out+=two(c)+" Thousand ";
+  if(n) out+=three(n);
+  return out.trim()+" Rupees Only";
+}
+
+/* ---------- state ---------- */
+let items=[];
+function loadJSON(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch(e){return f}}
+function bills(){return loadJSON(KEY_BILLS,[])}
+function isPro(){return localStorage.getItem(KEY_PRO)==="1"}
+function billsThisMonth(){const m=new Date().toISOString().slice(0,7);return bills().filter(b=>(b.date||"").startsWith(m)).length}
+function nextInvNo(){return "BB-"+new Date().getFullYear()+"-"+String(bills().length+1).padStart(3,"0")}
+
+/* ---------- items editor ---------- */
+function addItem(it){
+  items.push(it||{name:"",rate:"",qty:1,disc:0,gst:0});
+  renderItems(); saveDraft();
+}
+function renderItems(){
+  $("items").innerHTML=items.map((it,i)=>`
+    <div class="itemrow">
+      <input placeholder="Item name" value="${esc(it.name)}" oninput="upd(${i},'name',this.value)">
+      <input type="number" min="0" step="any" placeholder="0" value="${it.rate}" oninput="upd(${i},'rate',this.value)">
+      <input type="number" min="0" step="any" placeholder="1" value="${it.qty}" oninput="upd(${i},'qty',this.value)">
+      <input class="hide-m" type="number" min="0" max="100" placeholder="0" value="${it.disc||0}" oninput="upd(${i},'disc',this.value)">
+      <select onchange="upd(${i},'gst',this.value)">
+        ${[0,5,12,18,28].map(g=>`<option value="${g}" ${+it.gst===g?"selected":""}>${g}%</option>`).join("")}
+      </select>
+      <select style="display:none" onchange="upd(${i},'gst',this.value)"></select>
+      <span class="amt hide-m">${inr(lineTotal(it))}</span>
+      <button class="del" title="Remove" onclick="delItem(${i})">×</button>
+    </div>`).join("");
+}
+function upd(i,f,v){items[i][f]=v;renderItemsLight();saveDraft()}
+function renderItemsLight(){ /* update amounts without losing focus */ render(); }
+function delItem(i){items.splice(i,1);if(!items.length)items.push({name:"",rate:"",qty:1,disc:0,gst:0});renderItems();render();saveDraft()}
+function lineCalc(it){
+  const gross=(+it.rate||0)*(+it.qty||0);
+  const disc=gross*(+it.disc||0)/100;
+  const taxable=gross-disc;
+  const tax=taxable*(+it.gst||0)/100;
+  return {gross,disc,taxable,tax,total:taxable+tax};
+}
+function lineTotal(it){return lineCalc(it).total}
+
+function totals(){
+  let t={taxable:0,tax:0,gross:0,disc:0,total:0};
+  items.forEach(it=>{const c=lineCalc(it);t.gross+=c.gross;t.disc+=c.disc;t.taxable+=c.taxable;t.tax+=c.tax;t.total+=c.total});
+  t.total=Math.round(t.total);
+  const hasGstin=$("shopGstin").value.trim().length>=10;
+  return {...t,hasGstin,cgst:t.tax/2,sgst:t.tax/2,igst:t.tax};
+}
+
+/* ---------- render preview ---------- */
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+  const t=totals();
+  $("pShopName").textContent=$("shopName").value.trim()||"Your Shop Name";
+  $("pSigShop").textContent=$("shopName").value.trim()||"Your Shop";
+  $("pShopAddr").textContent=$("shopAddr").value.trim();
+  const meta=[];
+  if($("shopPhone").value.trim()) meta.push("📞 "+$("shopPhone").value.trim());
+  if($("shopGstin").value.trim()) meta.push("GSTIN: "+$("shopGstin").value.trim().toUpperCase());
+  $("pShopMeta").textContent=meta.join("  •  ");
+  $("pInvNo").textContent=$("invNo").value||"—";
+  const d=$("billDate").value;
+  $("pDate").textContent=d?new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—";
+  $("pCust").textContent=$("custName").value.trim()||"Walk-in customer";
+  if($("custPhone").value.trim()) $("pCust").textContent+=" · "+$("custPhone").value.trim();
+  $("pPay").textContent=$("payMode").value;
+  $("pRows").innerHTML=items.filter(i=>i.name.trim()||+i.rate).map((it,i)=>{
+    const c=lineCalc(it);
+    return `<tr><td><b>${esc(it.name||"Item")}</b>${+it.disc?`<br><small style="color:#888">Disc ${it.disc}% −${inr(c.disc)}</small>`:""}</td>
+      <td>${inr(+it.rate||0)}</td><td>${it.qty||0}</td><td>${it.gst||0}%</td><td><b>${inr(c.total)}</b></td></tr>`;
+  }).join("")||`<tr><td colspan="5" style="color:#888">Add items to see them here…</td></tr>`;
+  $("pTotals").innerHTML=`
+    <div><span>Taxable value</span><span>${inr(t.taxable)}</span></div>
+    ${t.disc?`<div><span>Discount</span><span>−${inr(t.disc)}</span></div>`:""}
+    ${t.tax? (t.hasGstin?`<div><span>CGST</span><span>${inr(t.cgst)}</span></div><div><span>SGST</span><span>${inr(t.sgst)}</span></div>`:`<div><span>GST</span><span>${inr(t.tax)}</span></div>`):""}
+    <div class="gt"><span>Total</span><span>${inr(t.total)}</span></div>`;
+  $("pWords").innerHTML="<b>Amount in words:</b> "+esc(numWords(t.total));
+  $("pUpi").innerHTML=$("upiId").value.trim()?("💳 Pay via UPI: <b>"+esc($("upiId").value.trim())+"</b>"):"";
+  $("totalsMini").innerHTML=`
+    <div><span>Gross (Rate × Qty)</span><span>${inr(t.gross)}</span></div>
+    <div><span>Discount</span><span>−${inr(t.disc)}</span></div>
+    <div><span>GST</span><span>${inr(t.tax)}</span></div>
+    <div class="grand"><span>Grand total</span><span>${inr(t.total)}</span></div>`;
+  document.querySelectorAll(".itemrow .amt").forEach((el,i)=>{if(items[i])el.textContent=inr(lineTotal(items[i]))});
+  renderStats();
+}
+function renderStats(){
+  const b=bills();
+  $("statBills").textContent=b.length;
+  $("statSales").textContent=inr(b.reduce((s,x)=>s+(+x.total||0),0));
+  const pro=isPro();
+  $("statQuota").textContent=pro?"Unlimited ⭐":""+Math.max(0,10-billsThisMonth())+" left";
+  $("planPillText").textContent=pro?"PRO ⭐ Unlimited bills":"10 bills/month";
+  $("planPill").classList.toggle("pro",pro);
+  $("adSlot").style.display=pro?"none":"block";
+}
+
+/* ---------- actions ---------- */
+function saveBill(){
+  if(!isPro() && billsThisMonth()>=10){openPaywall(true);return}
+  const t=totals();
+  if(t.total<=0){toast("Add at least one item with a rate first.");return}
+  const b={
+    invNo:$("invNo").value||nextInvNo(), date:$("billDate").value||new Date().toISOString().slice(0,10),
+    cust:$("custName").value.trim(), custPhone:$("custPhone").value.trim(),
+    items:JSON.parse(JSON.stringify(items)), total:t.total, pay:$("payMode").value,
+    shop:$("shopName").value.trim()
+  };
+  const all=bills(); all.unshift(b); localStorage.setItem(KEY_BILLS,JSON.stringify(all));
+  $("invNo").value=nextInvNo(); render(); renderHistory(); saveDraft();
+  toast("✅ Bill "+b.invNo+" saved — "+inr(b.total)+(isPro()?"":" · "+Math.max(0,10-billsThisMonth())+" free bills left"));
+}
+function printBill(){
+  const pa=$("printArea"); pa.innerHTML=$("paper").innerHTML;
+  window.print();
+}
+function shareWhatsApp(){
+  const t=totals(); if(t.total<=0){toast("Add items first.");return}
+  const lines=items.filter(i=>i.name.trim()||+i.rate).map((it,i)=>`${i+1}. ${it.name||"Item"} × ${it.qty||0} = ${inr(lineTotal(it))}`);
+  const msg=`*${$("shopName").value.trim()||"Bill"}* — Invoice ${$("invNo").value||""}\nDate: ${$("billDate").value||""}\nCustomer: ${$("custName").value.trim()||"Walk-in"}\n\n${lines.join("\n")}\n\n*Total: ${inr(t.total)}* (${$("payMode").value})\nThank you! 🙏`;
+  const to=($("custPhone").value||"").replace(/\D/g,"");
+  const url=to?`https://wa.me/91${to.slice(-10)}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url,"_blank");
+}
+function newBill(){
+  items=[{name:"",rate:"",qty:1,disc:0,gst:0}];
+  $("custName").value="";$("custPhone").value="";$("payMode").value="Cash";
+  $("invNo").value=nextInvNo(); $("billDate").value=new Date().toISOString().slice(0,10);
+  renderItems(); render(); saveDraft(); window.scrollTo({top:0,behavior:"smooth"});
+  toast("✨ New bill started");
+}
+function renderHistory(){
+  const b=bills(), h=$("history");
+  if(!b.length){h.innerHTML=`<p style="color:#6b7c79">No saved bills yet. Make one above and press “Save bill”.</p>`;return}
+  h.innerHTML=b.map((x,i)=>`
+    <div class="hist-item">
+      <div><b>${esc(x.invNo)}</b> · ${esc(x.shop||"Shop")} · <b>${inr(x.total)}</b><br>
+      <small>${esc(x.date||"")} · ${esc(x.cust||"Walk-in customer")} · ${esc(x.pay||"")}</small></div>
+      <div style="display:flex;gap:7px">
+        <button class="smallbtn" onclick="loadBill(${i})">Load</button>
+        <button class="smallbtn" onclick="delBill(${i})" style="color:#dc2626">Delete</button>
+      </div>
+    </div>`).join("");
+}
+function loadBill(i){
+  const b=bills()[i]; if(!b) return;
+  items=JSON.parse(JSON.stringify(b.items||[])); if(!items.length) items=[{name:"",rate:"",qty:1,disc:0,gst:0}];
+  $("custName").value=b.cust||"";$("custPhone").value=b.custPhone||"";
+  $("invNo").value=b.invNo||"";$("billDate").value=b.date||"";$("payMode").value=b.pay||"Cash";
+  renderItems();render();saveDraft();window.scrollTo({top:0,behavior:"smooth"});
+}
+function delBill(i){const all=bills();all.splice(i,1);localStorage.setItem(KEY_BILLS,JSON.stringify(all));renderHistory();render();toast("Bill deleted")}
+
+/* ---------- persistence ---------- */
+const SHOP_FIELDS=["shopName","shopPhone","shopGstin","shopAddr","custName","custPhone","payMode","invNo","billDate","upiId"];
+function saveDraft(){
+  const shop={}; SHOP_FIELDS.forEach(f=>shop[f]=$(f)?$(f).value:"");
+  localStorage.setItem(KEY_SHOP,JSON.stringify(shop));
+  localStorage.setItem(KEY_DRAFT,JSON.stringify({items,shop}));
+}
+function loadDraft(){
+  const shop=loadJSON(KEY_SHOP,null)||{};
+  SHOP_FIELDS.forEach(f=>{if($(f)&&shop[f]!=null)$(f).value=shop[f]});
+  const d=loadJSON(KEY_DRAFT,null);
+  items=(d&&d.items&&d.items.length)?d.items:[];
+  if(!$("billDate").value) $("billDate").value=new Date().toISOString().slice(0,10);
+  if(!$("invNo").value) $("invNo").value=nextInvNo();
+  if(!items.length) items=[
+    {name:"Basmati Rice 5kg",rate:450,qty:1,disc:0,gst:0},
+    {name:"Toor Dal 1kg",rate:165,qty:2,disc:5,gst:0},
+    {name:"Sunflower Oil 1L",rate:145,qty:2,disc:0,gst:5},
+  ];
+  if(!$("shopName").value) $("shopName").value="Sharma General Store";
+}
+
+/* ---------- paywall / pro ---------- */
+function fakeQR(){
+  let h=2166136261,s="";const rnd=()=>{h^=h<<13;h^=h>>17;h^=h<<5;return (h>>>0)/4294967295};
+  for(let i=0;i<49;i++) s+=`<i class="${rnd()>.5?"b":""}"></i>`;
+  $("qrbox").innerHTML=s;
+}
+function openPaywall(limitReached){
+  if(limitReached){$("pwTitle").textContent="🚦 Free limit reached";$("pwText").innerHTML="You used your <b>10 free bills this month</b>. Upgrade to Pro for unlimited bills — <b>₹199/month</b>."}
+  fakeQR(); $("paywall").classList.add("show");
+}
+function closePaywall(id){$(id).classList.remove("show")}
+$("paywall").addEventListener("click",e=>{if(e.target.id==="paywall")closePaywall("paywall")});
+function copyUPI(){$("upiShow").select();navigator.clipboard&&navigator.clipboard.writeText($("upiShow").value);toast("UPI ID copied: "+$("upiShow").value)}
+function upiPay(e){e.preventDefault();copyUPI();toast("Open any UPI app (GPay/PhonePe/Paytm) and pay ₹199 to billbanao@okaxis — demo mode");return false}
+function activatePro(){
+  localStorage.setItem(KEY_PRO,"1"); closePaywall("paywall"); render();
+  toast("⭐ Pro activated (demo)! Unlimited bills, no ads. In production, verify via Razorpay webhook.");
+}
+function resetDemo(){
+  [KEY_BILLS,KEY_SHOP,KEY_PRO,KEY_DRAFT].forEach(k=>localStorage.removeItem(k));
+  location.reload();
+}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3400)}
+
+/* ---------- init ---------- */
+loadDraft(); renderItems(); render(); renderHistory();
+SHOP_FIELDS.forEach(f=>{const el=$(f); if(el) el.addEventListener("input",()=>{render();saveDraft()})});
+$("shopGstin").addEventListener("input",render);
+</script>
+</body>
+</html>
